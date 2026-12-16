@@ -16,6 +16,7 @@ const sectionIds = [
   'demo',
   'workspace',
   'use-cases',
+  'testimonials',
   'governance',
   'pricing',
   'faq',

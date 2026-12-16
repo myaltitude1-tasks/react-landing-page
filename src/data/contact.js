@@ -2,7 +2,7 @@ export const contact = {
   eyebrow: 'Contact',
   title: 'Talk through your data workspace needs.',
   description:
-    'For a product walkthrough or a conversation about the NuVique concept, use the demo request below or reach the company at the listed offices.',
+    'Send a message to discuss the product concept, request a walkthrough, or get in touch with the team.',
   founder: 'Pirasanth Vamadevan',
   founded: '3 August 2024',
   offices: [
@@ -21,5 +21,16 @@ export const contact = {
       phone: '+1 213 149 0226',
     },
   ],
-  action: 'Request a demo',
+  formTitle: 'Send a message',
+  formDescription: 'Share a few details and the team can follow up with you.',
+  nameLabel: 'Your name',
+  emailLabel: 'Email address',
+  companyLabel: 'Company (optional)',
+  messageLabel: 'How can we help?',
+  messagePlaceholder: 'Tell us what you would like to discuss…',
+  submit: 'Send message',
+  sending: 'Sending…',
+  note: 'Your details and message will be sent to the NuVique contact inbox.',
+  success: 'Thanks for reaching out. Your message has been received.',
+  failure: 'We could not send your message right now. Please try again shortly.',
 }

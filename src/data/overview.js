@@ -41,25 +41,4 @@ export const overview = {
       ],
     },
   ],
-  architectureTitle: 'Planned application architecture',
-  architecture: [
-    {
-      title: 'Workspace interface',
-      description: 'Responsive views for sources, pipelines, records and reports.',
-      icon: 'LayoutDashboard',
-    },
-    {
-      title: 'Application workflows',
-      description: 'The brief proposes PHP/Laravel for validation and management logic.',
-      icon: 'Workflow',
-    },
-    {
-      title: 'Structured records',
-      description:
-        'A SQL database is proposed for users, projects, rules, history and quality records.',
-      icon: 'Database',
-    },
-  ],
-  scopeNote:
-    'This page presents a product concept. The planned application stack is not deployed here; live connectors, ingestion, streaming and automatic transformation execution are outside the stated initial scope.',
 }

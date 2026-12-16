@@ -9,6 +9,7 @@ import HowItWorks from './components/sections/HowItWorks.jsx'
 import Demo from './components/sections/Demo.jsx'
 import WorkspaceOverview from './components/sections/WorkspaceOverview.jsx'
 import UseCases from './components/sections/UseCases.jsx'
+import Testimonials from './components/sections/Testimonials.jsx'
 import Governance from './components/sections/Governance.jsx'
 import Pricing from './components/sections/Pricing.jsx'
 import Faq from './components/sections/Faq.jsx'
@@ -33,6 +34,7 @@ export default function App() {
         <Demo />
         <WorkspaceOverview />
         <UseCases />
+        <Testimonials />
         <Governance />
         <Pricing />
         <Faq />

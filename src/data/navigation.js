@@ -12,5 +12,6 @@ export const footerLinks = [
   ...navigation,
   { id: 'workspace', label: 'Workspace structure' },
   { id: 'use-cases', label: 'Who it is for' },
+  { id: 'testimonials', label: 'Testimonials' },
   { id: 'governance', label: 'Governance' },
 ]

@@ -6,6 +6,8 @@ export const MAX_REQUEST_BYTES = 4096
 const SUCCESS_MESSAGE = 'Thanks — your demo request has been received. We’ll be in touch soon.'
 const FAILURE_MESSAGE = 'We couldn’t send your request right now. Please try again in a moment.'
 
+const CONTACT_SUCCESS_MESSAGE = 'Thanks for reaching out. Your message has been received.'
+
 function getHeader(headers, name) {
   const target = name.toLowerCase()
   const entry = Object.entries(headers ?? {}).find(([key]) => key.toLowerCase() === target)
@@ -108,9 +110,27 @@ export function createDemoRequestHandler({
       }
     }
 
+    let contactDetails
+    const hasContactFields = ['name', 'company', 'message'].some((field) => field in payload)
+    if (hasContactFields) {
+      const name = typeof payload.name === 'string' ? payload.name.trim() : ''
+      const company = typeof payload.company === 'string' ? payload.company.trim() : ''
+      const message = typeof payload.message === 'string' ? payload.message.trim() : ''
+      if (!name || name.length > 80 || company.length > 120 || message.length < 10 || message.length > 500) {
+        return {
+          statusCode: 400,
+          body: { ok: false, message: 'Please enter your name and a message of 10 to 500 characters.' },
+        }
+      }
+      contactDetails = { name, company, message }
+    }
+
     try {
-      await sendEmail(email, env)
-      return { statusCode: 200, body: { ok: true, message: SUCCESS_MESSAGE } }
+      await sendEmail(email, env, contactDetails)
+      return {
+        statusCode: 200,
+        body: { ok: true, message: contactDetails ? CONTACT_SUCCESS_MESSAGE : SUCCESS_MESSAGE },
+      }
     } catch (error) {
       logger.error('[demo-request] Email delivery failed', {
         code: error?.code || 'EMAIL_DELIVERY_ERROR',
