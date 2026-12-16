@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="How the NuVique website handles demo-request information and essential browser storage."
+    />
+    <meta name="theme-color" content="#0A1020" />
+    <link rel="canonical" href="https://nuvique.net/privacy-policy.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Privacy Policy | NuVique</title>
+    <style>
+      @font-face {
+        font-family: 'IBM Plex Sans';
+        src: url('/fonts/ibm-plex-sans-latin.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'IBM Plex Sans';
+        src: url('/fonts/ibm-plex-sans-latin.woff2') format('woff2');
+        font-weight: 500;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'IBM Plex Sans';
+        src: url('/fonts/ibm-plex-sans-latin.woff2') format('woff2');
+        font-weight: 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Sora';
+        src: url('/fonts/sora-latin.woff2') format('woff2');
+        font-weight: 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Sora';
+        src: url('/fonts/sora-latin.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0a1020;
+        color: #e9efff;
+        font-family: 'IBM Plex Sans', Arial, sans-serif;
+        line-height: 1.65;
+      }
+      header {
+        border-bottom: 1px solid #23325c;
+        background: #0b1122;
+      }
+      .bar {
+        width: min(100% - 40px, 1040px);
+        margin: auto;
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        font-family: Sora, Arial, sans-serif;
+        font-weight: 700;
+        color: #e9efff;
+        text-decoration: none;
+        font-size: 20px;
+      }
+      .brand span {
+        color: #6f8dff;
+      }
+      nav a {
+        color: #b6c1da;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      nav a:hover {
+        color: #e9efff;
+      }
+      main {
+        width: min(100% - 32px, 900px);
+        margin: 44px auto 64px;
+      }
+      .panel {
+        background: #fff;
+        color: #25314a;
+        border: 1px solid #dfe5f0;
+        border-radius: 24px;
+        padding: clamp(24px, 5vw, 56px);
+        box-shadow: 0 18px 60px #0003;
+      }
+      .eyebrow {
+        margin: 0 0 12px;
+        color: #526fe0;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2 {
+        font-family: Sora, Arial, sans-serif;
+        color: #10182b;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 44px);
+        margin: 0;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 32px 0 10px;
+      }
+      p,
+      li {
+        font-size: 15px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      a {
+        color: #3c57c8;
+      }
+      strong {
+        color: #18223a;
+      }
+      .notice {
+        margin: 22px 0;
+        padding: 14px 16px;
+        border-left: 3px solid #ffb020;
+        border-radius: 8px;
+        background: #fff8e7;
+        color: #5b4b25;
+        font-size: 14px;
+      }
+      .muted {
+        color: #66728a;
+      }
+      address {
+        font-style: normal;
+      }
+      .legal {
+        border-top: 1px solid #e2e7f0;
+        margin-top: 34px;
+        padding-top: 18px;
+        font-size: 13px;
+        color: #66728a;
+      }
+      footer {
+        width: min(100% - 32px, 900px);
+        margin: 0 auto;
+        padding: 0 0 28px;
+        color: #aab6d1;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 600px) {
+        .bar {
+          width: calc(100% - 32px);
+          min-height: 68px;
+        }
+        .bar nav {
+          display: flex;
+          gap: 14px;
+        }
+        nav a {
+          font-size: 12px;
+        }
+        main {
+          margin-top: 24px;
+        }
+        .panel {
+          border-radius: 18px;
+        }
+        footer {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="/" aria-label="NuVique home">Nu<span>V</span>ique</a>
+        <nav aria-label="Legal pages">
+          <a href="/">Home</a>&nbsp;&nbsp;&nbsp;<a href="/terms.html">Terms</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <article class="panel">
+        <p class="eyebrow">Privacy &amp; browser storage</p>
+        <h1>Privacy Policy</h1>
+        <p class="muted">Effective date: 16 December 2026</p>
+        <div class="notice">
+          <strong>Project draft:</strong> This policy describes the current NuVique website build.
+          It should be reviewed by qualified counsel and updated before use as a live commercial
+          policy.
+        </div>
+
+        <h2>1. Who is responsible</h2>
+        <p>
+          The NuVique project information supplied for this site identifies Nuvique Digital Labs
+          (Pvt) Ltd in Sri Lanka and Nuvique Digital Labs LLC in the United States. The public
+          contact details provided for the two entities are listed below. Please confirm which
+          entity operates the production website before publication.
+        </p>
+
+        <h2>2. Information you submit</h2>
+        <p>
+          The demo-request form asks only for your email address. When you submit it, the address is
+          sent to the configured NuVique demo inbox using the site's server-side email service so
+          the team can respond. The form also carries a hidden anti-spam field; it is not included
+          in the email.
+        </p>
+        <p>
+          The website does not save demo submissions to an application database. A successfully
+          delivered request remains in the recipient's email mailbox until that mailbox owner
+          deletes it. The mail provider may process the message and operational delivery data
+          according to its own terms and retention settings.
+        </p>
+
+        <h2>3. Chat guide</h2>
+        <p>
+          The NuVique guide is a scripted FAQ interface that runs in this browser. Its chat text is
+          not sent to a server or retained after the page session ends. It is not a live AI service
+          or staffed support channel.
+        </p>
+
+        <h2>4. Essential storage and cookies</h2>
+        <p>
+          The privacy notice stores a dismissal choice in this browser's local storage. The current
+          site does not use analytics or advertising cookies. The chat conversation is held in page
+          memory only. If optional analytics, payments, verification tools or other third-party
+          services are added, this notice and policy must be updated before they are enabled.
+        </p>
+
+        <h2>5. Hosting and service providers</h2>
+        <p>
+          The site host processes requests to deliver the pages and API endpoint. The email delivery
+          provider processes demo-request messages. Hosting and email providers may handle standard
+          technical information, such as connection data and delivery logs, under their own service
+          terms. This build does not include payment checkout, third-party verification widgets,
+          analytics tracking or an external form-processing provider.
+        </p>
+
+        <h2>6. Your choices and requests</h2>
+        <p>
+          You can choose not to submit the demo form. For questions or a request relating to a demo
+          email, contact the relevant NuVique business address or phone below and identify the email
+          address used in the request. The website itself does not provide an account or stored
+          profile to edit.
+        </p>
+
+        <h2>7. Contact details supplied for this project</h2>
+        <div class="contact-entry">
+          <p><strong>Nuvique Digital Labs (Pvt) Ltd — Sri Lanka</strong></p>
+          <address>
+            No. 39, Main Street, Vavuniya, Sri Lanka, 43000<br />Phone: +94 24 027 0226
+          </address>
+        </div>
+        <div class="contact-entry">
+          <p><strong>Nuvique Digital Labs LLC — United States</strong></p>
+          <address>
+            777 South Alameda Street, Los Angeles, CA 90021, USA<br />Phone: +1 213 149 0226
+          </address>
+        </div>
+
+        <h2>8. Updates</h2>
+        <p>
+          This policy may need changes if the product, hosting, email delivery, data retention or
+          optional services change. The effective date above will be updated when this page is
+          revised.
+        </p>
+        <p class="legal">
+          This page is draft informational content for the NuVique project task, not legal advice or
+          a reviewed compliance document.
+        </p>
+      </article>
+    </main>
+    <footer><span>© 2026 NuVique</span><a href="/">Return to nuvique.net</a></footer>
+  </body>
+</html>

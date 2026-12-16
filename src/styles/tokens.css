@@ -1,0 +1,235 @@
+/* ==========================================================================
+   NuVique design tokens (Tailwind CSS v4)
+   Import order in src/index.css:
+     @import "tailwindcss";
+     @import "./styles/tokens.css";
+     @import "./styles/motion.css";
+   Fonts are self-hosted in public/fonts and loaded from src/styles/fonts.css.
+   ========================================================================== */
+
+@theme {
+  /* Ink: dark surfaces */
+  --color-ink-950: #060a15;
+  --color-ink-900: #0a1020;
+  --color-ink-800: #101a33;
+  --color-ink-700: #18254a;
+  --color-ink-600: #23325c; /* borders on dark */
+
+  /* Mist: light surfaces */
+  --color-mist-50: #f4f6fb;
+  --color-mist-100: #e9eef8;
+  --color-mist-200: #d5dcec; /* borders on light */
+
+  /* Text */
+  --color-text-strong: #0a1126;
+  --color-text-body: #35415e;
+  --color-text-muted: #56627f;
+  --color-text-on-dark: #eaf0ff;
+  --color-text-on-dark-muted: #a9b6d6;
+
+  /* Brand: Flux blue (links, primary buttons on light, focus) */
+  --color-flux-400: #6f8dff; /* on dark */
+  --color-flux-500: #4a6cff; /* glows and fills only, never text */
+  --color-flux-600: #2447e6; /* on light */
+  --color-flux-700: #1c38c4; /* hover on light */
+
+  /* Signal amber (one highlight per viewport; never text on light) */
+  --color-signal-300: #ffc95c;
+  --color-signal-400: #ffb020;
+  --color-signal-700: #8a5300; /* only amber allowed as text on light */
+
+  /* Pipeline stages: the same four colors everywhere */
+  --color-stage-extract: #6f8dff;
+  --color-stage-transform: #35c9e8;
+  --color-stage-validate: #ffb020;
+  --color-stage-load: #34d9a6;
+
+  /* Status */
+  --color-success-400: #34d9a6;
+  --color-success-700: #0b7a5c;
+  --color-danger-400: #ff6b7d;
+  --color-danger-700: #c42b44;
+  --color-cyan-400: #35c9e8;
+  --color-cyan-700: #0e86a8; /* graphics only on light */
+
+  /* Fonts: exactly two families */
+  --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Shape and elevation */
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --shadow-card: 0 1px 2px rgb(10 17 38 / 0.06), 0 12px 28px -14px rgb(10 17 38 / 0.16);
+  --shadow-lift: 0 2px 4px rgb(10 17 38 / 0.06), 0 22px 44px -18px rgb(10 17 38 / 0.28);
+  --shadow-glow-amber: 0 0 0 1px rgb(255 176 32 / 0.5), 0 10px 32px -8px rgb(255 176 32 / 0.45);
+
+  /* Motion */
+  --ease-nv: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* sticky navbar height */
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-mist-50);
+    color: var(--color-text-body);
+    font-family: var(--font-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-text-strong);
+    text-wrap: balance;
+  }
+  h1 {
+    font-weight: 700;
+    font-size: clamp(2.5rem, 1.6rem + 4.2vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+  h2 {
+    font-weight: 700;
+    font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  h3 {
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-flux-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-flux-600);
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Surfaces: put one of these on every <section> */
+  .surface-dark {
+    background: var(--color-ink-900);
+    color: var(--color-text-on-dark-muted);
+  }
+  .surface-dark-deep {
+    background: var(--color-ink-950);
+    color: var(--color-text-on-dark-muted);
+  }
+  .surface-dark :is(h1, h2, h3, h4),
+  .surface-dark-deep :is(h1, h2, h3, h4) {
+    color: var(--color-text-on-dark);
+  }
+  .surface-dark :focus-visible,
+  .surface-dark-deep :focus-visible {
+    outline-color: var(--color-flux-400);
+  }
+  .surface-light {
+    background: var(--color-mist-50);
+  }
+  .surface-white {
+    background: #fff;
+  }
+  .surface-mist {
+    background: var(--color-mist-100);
+  }
+
+  /* Layout */
+  .container-nv {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  .section-pad {
+    padding-block: 64px;
+  }
+  @media (min-width: 640px) {
+    .container-nv {
+      padding-inline: 32px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-pad {
+      padding-block: 96px;
+    }
+  }
+
+  /* Type helpers */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-flux-600);
+  }
+  .surface-dark .eyebrow,
+  .surface-dark-deep .eyebrow {
+    color: var(--color-flux-400);
+  }
+  .text-gradient {
+    background-image: linear-gradient(90deg, var(--color-flux-400), var(--color-cyan-400));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Cards */
+  .card-light {
+    background: #fff;
+    border: 1px solid var(--color-mist-200);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  .card-dark {
+    background: var(--color-ink-800);
+    border: 1px solid var(--color-ink-600);
+    border-radius: var(--radius-card);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  }
+
+  /* Background patterns (paths are relative to this file) */
+  .bg-dots-dark {
+    background-image: url('../assets/patterns/grid-dots-dark.svg');
+  }
+  .bg-dots-light {
+    background-image: url('../assets/patterns/grid-dots-light.svg');
+  }
+  .bg-blueprint-dark {
+    background-image: url('../assets/patterns/blueprint-dark.svg');
+  }
+  .bg-blueprint-light {
+    background-image: url('../assets/patterns/blueprint-light.svg');
+  }
+  .bg-glow-blue {
+    background-image: url('../assets/patterns/glow-blue.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+  .bg-glow-amber {
+    background-image: url('../assets/patterns/glow-amber.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+}

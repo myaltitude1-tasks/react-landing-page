@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.arena/
+artifacts/
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
