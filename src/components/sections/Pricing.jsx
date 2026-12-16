@@ -3,7 +3,6 @@ import { AnimatePresence, motion as Motion, useReducedMotion } from 'motion/reac
 import { Check } from 'lucide-react'
 import { pricing } from '../../data/pricing.js'
 import { priceSwap } from '../../lib/motionPresets.js'
-import Button from '../ui/Button.jsx'
 import Reveal from '../ui/Reveal.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
 
@@ -103,9 +102,28 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
-                <Button href="#cta" variant={plan.featured ? 'sun' : 'ink'} className="w-full">
-                  {pricing.action}
-                </Button>
+                <div
+                  className={`flex w-full overflow-hidden rounded-full border-2 ${plan.featured ? 'border-sun' : 'border-ink'}`}
+                  aria-label={`${plan.name} plan actions`}
+                >
+                  <button
+                    type="button"
+                    aria-label={`${pricing.purchaseAction} ${plan.name}`}
+                    className={`min-h-12 min-w-0 flex-1 cursor-pointer px-2 font-display text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt-700 ${plan.featured ? 'bg-sun text-ink hover:bg-[#ffd04d]' : 'bg-ink text-white hover:bg-cobalt-700'}`}
+                  >
+                    {pricing.purchaseAction}
+                  </button>
+                  <a
+                    href="#cta"
+                    aria-label={`${pricing.demoAction} about the ${plan.name} plan`}
+                    className={`inline-flex min-h-12 shrink-0 items-center justify-center border-l-2 px-3 font-display text-sm font-bold transition-colors ${plan.featured ? 'border-sun bg-ink text-sun hover:bg-cobalt-700' : 'border-ink bg-white text-ink hover:bg-concrete'}`}
+                  >
+                    {pricing.demoAction}
+                  </a>
+                </div>
+                <p className={`mt-2 text-center text-xs ${plan.featured ? 'text-white/70' : 'text-muted'}`}>
+                  {pricing.purchaseUnavailable}
+                </p>
               </div>
             </article>
           ))}

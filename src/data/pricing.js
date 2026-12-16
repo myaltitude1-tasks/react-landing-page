@@ -6,7 +6,9 @@ export const pricing = {
   yearly: 'Yearly',
   yearlyBadge: 'Yearly',
   featuredBadge: 'Most popular',
-  action: 'Book a demo',
+  purchaseAction: 'Purchase plan',
+  demoAction: 'Book demo',
+  purchaseUnavailable: 'Checkout coming soon',
   plans: [
     {
       id: 'starter',
