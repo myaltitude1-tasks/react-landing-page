@@ -19,10 +19,10 @@ class AppErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <main className="grid min-h-screen place-content-center bg-ink-950 px-6 text-center text-text-on-dark">
+        <main className="grid min-h-screen place-content-center bg-ink px-6 text-center text-on-night">
           <h1 className="text-2xl">NuVique could not load</h1>
           <p className="mt-3">Refresh the page to try again.</p>
-          <a className="mt-5 font-semibold text-flux-400 underline" href="/">
+          <a className="mt-5 font-bold text-cobalt-300 underline" href="/">
             Refresh page
           </a>
         </main>

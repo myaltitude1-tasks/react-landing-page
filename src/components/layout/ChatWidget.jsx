@@ -58,23 +58,23 @@ export default function ChatWidget() {
           onKeyDown={(event) => {
             if (event.key === 'Escape') close()
           }}
-          className="surface-dark mb-4 flex h-[min(34rem,calc(100dvh-8rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-ink-600 shadow-lift"
+          className="surface-night mb-4 flex h-[min(34rem,calc(100dvh-8rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-panel border-2 border-ink-600 shadow-lift"
         >
-          <header className="flex items-start justify-between gap-3 border-b border-ink-600 px-4 py-4 sm:px-5">
+          <header className="flex items-start justify-between gap-3 border-b-2 border-ink-600 px-4 py-4 sm:px-5">
             <div>
               <h2
                 id="nuvique-chat-title"
-                className="font-display text-base font-semibold text-text-on-dark"
+                className="font-display text-base font-bold text-on-night"
               >
                 {chat.title}
               </h2>
-              <p className="mt-1 text-xs leading-[1.5] text-text-on-dark-muted">{chat.subtitle}</p>
+              <p className="mt-1 text-xs leading-[1.5] text-on-night-muted">{chat.subtitle}</p>
             </div>
             <button
               type="button"
               onClick={close}
               aria-label="Close chat"
-              className="inline-flex size-10 shrink-0 items-center justify-center rounded-button text-text-on-dark-muted hover:bg-ink-800 hover:text-text-on-dark focus-visible:outline-2 focus-visible:outline-flux-400"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-button text-on-night-muted hover:bg-ink-800 hover:text-on-night focus-visible:outline-2 focus-visible:outline-cobalt-300"
             >
               <X size={19} aria-hidden="true" />
             </button>
@@ -85,7 +85,7 @@ export default function ChatWidget() {
               {messages.map((message) => (
                 <p
                   key={message.id}
-                  className={`max-w-[92%] whitespace-pre-wrap rounded-2xl px-3.5 py-3 text-sm leading-[1.6] ${message.role === 'user' ? 'ml-auto rounded-br-md bg-flux-600 text-white' : 'mr-auto rounded-bl-md bg-ink-800 text-text-on-dark'}`}
+                  className={`max-w-[92%] whitespace-pre-wrap rounded-2xl px-3.5 py-3 text-sm leading-[1.6] ${message.role === 'user' ? 'ml-auto rounded-br-md bg-cobalt-600 text-white' : 'mr-auto rounded-bl-md bg-ink-800 text-on-night'}`}
                 >
                   {message.text}
                 </p>
@@ -95,7 +95,7 @@ export default function ChatWidget() {
 
             {messages.length === 1 && (
               <div className="mt-5 grid gap-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-text-on-dark-muted">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-on-night-muted">
                   Suggested questions
                 </p>
                 {chat.prompts.map((prompt) => (
@@ -103,7 +103,7 @@ export default function ChatWidget() {
                     type="button"
                     key={prompt}
                     onClick={() => submit(prompt)}
-                    className="min-h-10 rounded-xl border border-ink-600 px-3 text-left text-sm text-text-on-dark-muted hover:border-flux-400/60 hover:bg-ink-800 hover:text-text-on-dark focus-visible:outline-2 focus-visible:outline-flux-400"
+                    className="min-h-10 rounded-xl border-2 border-ink-600 px-3 text-left text-sm text-on-night-muted hover:border-sun hover:text-on-night focus-visible:outline-2 focus-visible:outline-cobalt-300"
                   >
                     {prompt}
                   </button>
@@ -113,7 +113,7 @@ export default function ChatWidget() {
           </div>
 
           <form
-            className="border-t border-ink-600 p-3 sm:p-4"
+            className="border-t-2 border-ink-600 p-3 sm:p-4"
             onSubmit={(event) => {
               event.preventDefault()
               submit()
@@ -130,25 +130,25 @@ export default function ChatWidget() {
                 onChange={(event) => setDraft(event.target.value)}
                 placeholder={chat.placeholder}
                 maxLength={300}
-                className="min-h-11 min-w-0 flex-1 rounded-xl border border-ink-600 bg-ink-900 px-3 text-sm text-text-on-dark placeholder:text-text-on-dark-muted focus:border-flux-400 focus-visible:outline-flux-400"
+                className="min-h-11 min-w-0 flex-1 rounded-xl border-2 border-ink-600 bg-ink-800 px-3 text-sm text-on-night placeholder:text-on-night-muted focus:border-cobalt-300 focus-visible:outline-cobalt-300"
               />
               <button
                 type="submit"
                 aria-label={chat.send}
                 disabled={!draft.trim()}
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-signal-400 text-ink-950 hover:bg-signal-300 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-flux-400"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-sun text-ink hover:bg-[#ffd04d] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-cobalt-300"
               >
                 <Send size={17} aria-hidden="true" />
               </button>
             </div>
             <div className="mt-3 flex items-center justify-between gap-3">
-              <p className="text-[11px] leading-[1.45] text-text-on-dark-muted">
+              <p className="text-[11px] leading-[1.45] text-on-night-muted">
                 Local guide only · your chat is not sent or saved.
               </p>
               <a
                 href="#cta"
                 onClick={close}
-                className="shrink-0 text-xs font-semibold text-flux-400 underline underline-offset-4 hover:text-text-on-dark"
+                className="shrink-0 text-xs font-bold text-cobalt-300 underline underline-offset-4 hover:text-on-night"
               >
                 Request a demo
               </a>
@@ -164,7 +164,7 @@ export default function ChatWidget() {
         aria-expanded={open}
         aria-controls="nuvique-chat-panel"
         onClick={() => setOpen((value) => !value)}
-        className="ml-auto inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-ink-600 bg-signal-400 px-4 font-display text-sm font-semibold text-ink-950 shadow-lift hover:bg-signal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flux-400"
+        className="btn btn-sun ml-auto !min-h-14 !rounded-full !border-ink !px-5 text-sm shadow-lift"
       >
         {open ? <X size={19} aria-hidden="true" /> : <MessageCircle size={19} aria-hidden="true" />}
         <span>{open ? 'Close' : 'Ask NuVique'}</span>

@@ -1,21 +1,13 @@
-export default function SectionHeading({
-  id,
-  eyebrow,
-  title,
-  description,
-  align = 'center',
-  className = '',
-}) {
-  const alignment = align === 'center' ? 'mx-auto text-center' : 'text-left'
+import Station from './Station.jsx'
+
+// Headings are always left-aligned so the trunk-rail station sits at the container edge.
+export default function SectionHeading({ id, eyebrow, title, description, className = '' }) {
   return (
-    <div className={`max-w-3xl ${alignment} ${className}`}>
+    <div className={`relative max-w-3xl ${className}`}>
+      <Station />
       {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
       <h2 id={id}>{title}</h2>
-      {description && (
-        <p className="mt-5 text-base leading-[1.65] text-text-body sm:text-lg [.surface-dark_&]:text-text-on-dark-muted [.surface-dark-deep_&]:text-text-on-dark-muted">
-          {description}
-        </p>
-      )}
+      {description && <p className="lead mt-5">{description}</p>}
     </div>
   )
 }

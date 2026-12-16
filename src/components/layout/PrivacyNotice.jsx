@@ -29,17 +29,17 @@ export default function PrivacyNotice() {
     <aside
       role="region"
       aria-label="Privacy and browser storage notice"
-      className="surface-dark fixed bottom-20 left-4 right-4 z-40 rounded-2xl border border-ink-600 p-4 shadow-lift sm:bottom-5 sm:right-24 sm:max-w-[42rem] sm:p-5"
+      className="surface-night fixed bottom-20 left-4 right-4 z-40 rounded-card border-2 border-ink-600 p-4 shadow-lift sm:bottom-5 sm:right-24 sm:max-w-[42rem] sm:p-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div>
-          <h2 className="font-display text-sm font-semibold text-text-on-dark">
+          <h2 className="font-display text-sm font-bold text-on-night">
             {privacyNotice.title}
           </h2>
-          <p className="mt-1 text-sm leading-[1.55] text-text-on-dark-muted">{privacyNotice.text}</p>
+          <p className="mt-1 text-sm leading-[1.55] text-on-night-muted">{privacyNotice.text}</p>
           <a
             href="/privacy-policy.html"
-            className="mt-1 inline-flex min-h-8 items-center text-sm font-semibold text-flux-400 underline underline-offset-4 hover:text-text-on-dark"
+            className="mt-1 inline-flex min-h-8 items-center text-sm font-bold text-cobalt-300 underline underline-offset-4 hover:text-on-night"
           >
             {privacyNotice.policy}
           </a>
@@ -47,7 +47,7 @@ export default function PrivacyNotice() {
         <button
           type="button"
           onClick={dismiss}
-          className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-button bg-signal-400 px-4 font-display text-sm font-semibold text-ink-950 hover:bg-signal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flux-400"
+          className="btn btn-sun shrink-0 !min-h-10 !px-4 text-sm"
         >
           {privacyNotice.dismiss}
         </button>

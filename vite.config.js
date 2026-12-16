@@ -8,6 +8,8 @@ export default defineConfig({
   server: { host: '0.0.0.0', allowedHosts: true },
   preview: { host: '0.0.0.0', allowedHosts: true },
   build: {
+    // The inlined illustrations (text is outlined, so the SVGs have no font dependency) add about 100 kB gzipped.
+    chunkSizeWarningLimit: 650,
     rollupOptions: {
       output: {
         manualChunks(id) {

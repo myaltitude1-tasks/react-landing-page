@@ -1,3 +1,4 @@
+import Rail from './components/ui/Rail.jsx'
 import Navbar from './components/layout/Navbar.jsx'
 import Footer from './components/layout/Footer.jsx'
 import PrivacyNotice from './components/layout/PrivacyNotice.jsx'
@@ -21,12 +22,13 @@ export default function App() {
     <>
       <a
         href="#main-content"
-        className="surface-dark fixed left-4 top-4 z-[60] -translate-y-24 rounded-button bg-ink-900 px-4 py-3 font-display text-sm font-semibold text-text-on-dark focus:translate-y-0 focus-visible:outline-flux-400"
+        className="btn btn-sun fixed left-4 top-4 z-[60] -translate-y-24 focus:translate-y-0"
       >
         Skip to content
       </a>
       <Navbar />
       <main id="main-content" tabIndex={-1}>
+        <Rail>
         <Hero />
         <Problem />
         <Features />
@@ -40,6 +42,7 @@ export default function App() {
         <Faq />
         <Contact />
         <Cta />
+        </Rail>
       </main>
       <Footer />
       <PrivacyNotice />

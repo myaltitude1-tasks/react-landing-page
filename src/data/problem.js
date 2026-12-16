@@ -7,6 +7,7 @@ export const problem = {
   items: [
     {
       id: 'sources',
+      stage: 'extract',
       title: 'Source context',
       description:
         'Keep categories, project and environment labels, ownership notes and connection references together without implying a live connection.',
@@ -14,6 +15,7 @@ export const problem = {
     },
     {
       id: 'pipelines',
+      stage: 'transform',
       title: 'Workflow documentation',
       description:
         'Describe pipeline objectives, source and destination references, stages, transformation rules and validation configurations.',
@@ -21,6 +23,7 @@ export const problem = {
     },
     {
       id: 'history',
+      stage: 'load',
       title: 'Reviewable history',
       description:
         'Bring available execution records, status notes, errors, validation outcomes and quality observations into a shared view.',

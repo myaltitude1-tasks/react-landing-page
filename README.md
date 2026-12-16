@@ -55,7 +55,7 @@ Import the repository. `netlify.toml` builds `dist` and rewrites `/api/demo-requ
 
 ## SEO and assets
 
-The main page and legal pages include canonical URLs and metadata. `public/robots.txt` and `public/sitemap.xml` include the site and policy pages. Brand artwork is preserved from the design pack. Sora and IBM Plex Sans are self-hosted under `public/fonts/`; the page does not request remote font files.
+The main page and legal pages include canonical URLs and metadata. `public/robots.txt` and `public/sitemap.xml` include the site and policy pages. The visual theme is "Line Map" (see `docs/DESIGN_SYSTEM.md`): a transit-map concept with Archivo and Instrument Sans, both self-hosted under `public/fonts/`; the page does not request remote font files.
 
 ## Verify
 

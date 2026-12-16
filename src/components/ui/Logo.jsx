@@ -1,11 +1,17 @@
-import markUrl from '../../assets/brand/logo-mark.svg'
-import onDarkUrl from '../../assets/brand/logo-full-dark.svg'
-import onLightUrl from '../../assets/brand/logo-full-light.svg'
+import markLight from '../../assets/brand/logo-mark-light.svg'
+import markNight from '../../assets/brand/logo-mark-night.svg'
+import fullLight from '../../assets/brand/logo-full-light.svg'
+import fullNight from '../../assets/brand/logo-full-night.svg'
 
-const SOURCES = { mark: markUrl, 'on-dark': onDarkUrl, 'on-light': onLightUrl }
+const SOURCES = {
+  'on-light': fullLight, // ink wordmark, for paper and concrete surfaces
+  'on-night': fullNight, // white wordmark, for the navbar, night sections and footer
+  'mark-light': markLight,
+  'mark-night': markNight,
+}
 
 /**
- * variant: 'on-dark' (white wordmark), 'on-light' (ink wordmark) or 'mark' (symbol only).
+ * variant: 'on-light' | 'on-night' | 'mark-light' | 'mark-night'.
  * height is in px; width follows the SVG's own proportions.
  */
 export default function Logo({ variant = 'on-light', height = 32, className = '' }) {

@@ -9,5 +9,5 @@ export const governance = {
     'Record processing statuses, errors and quality outcomes for later review.',
     'Plan for role-based access and activity logs across authorized teams.',
   ],
-  caption: 'Illustrative audit-trail view · proposed capability, not a live access-control system',
+  caption: 'Illustrative run-history view · sample data, not live processing',
 }

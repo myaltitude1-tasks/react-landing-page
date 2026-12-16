@@ -1,11 +1,19 @@
 /* ==========================================================================
-   NuVique CSS-only motion. Everything animated sits inside the
-   no-preference media query, so with "reduce motion" on, elements simply
-   show their final state. Scroll reveals, tabs and the accordion use Motion
-   (see src/lib/motionPresets.js), not this file.
-   Only transform and opacity are animated.
+   NuVique CSS-only motion (Direction B). Everything animated sits inside the
+   no-preference query, so with "reduce motion" on, elements show their final
+   state. Scroll reveals, tabs, the rail and the accordion use Motion
+   (src/lib/motionPresets.js). Only transform, opacity and background-size
+   (the highlighter) are animated.
    ========================================================================== */
 
+@keyframes nv-marker {
+  from {
+    background-size: 0% 0.36em;
+  }
+  to {
+    background-size: 100% 0.36em;
+  }
+}
 @keyframes nv-marquee {
   to {
     transform: translateX(-50%);
@@ -29,22 +37,6 @@
     opacity: 0.35;
   }
 }
-@keyframes nv-drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(3%, -4%, 0) scale(1.08);
-  }
-}
-@keyframes nv-sheen {
-  from {
-    transform: translateX(-120%) skewX(-18deg);
-  }
-  to {
-    transform: translateX(220%) skewX(-18deg);
-  }
-}
 @keyframes nv-ping {
   0% {
     transform: scale(1);
@@ -56,8 +48,22 @@
     opacity: 0;
   }
 }
+@keyframes nv-run {
+  from {
+    transform: translateX(-30%);
+  }
+  to {
+    transform: translateX(130%);
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Hero highlighter draws itself once, after the headline has entered */
+  .marker {
+    background-size: 0% 0.36em;
+    animation: nv-marker 0.9s 0.7s var(--ease-nv) forwards;
+  }
+
   /* Source-category strip: render the list twice inside .nv-marquee-track */
   .nv-marquee-track {
     display: flex;
@@ -75,30 +81,14 @@
     animation: nv-blink 2s ease-in-out infinite;
   }
 
-  /* Slow background glow drift (final CTA, hero). Use on the glow element. */
-  .nv-drift {
-    animation: nv-drift 12s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-
-  /* Live dot: <span class="nv-live"><span class="nv-live-ring"></span></span> */
+  /* Live dot: <span class="relative inline-flex size-2 rounded-full bg-emerald-500"><span class="nv-live-ring absolute inset-0 rounded-full bg-emerald-500"></span></span> */
   .nv-live-ring {
     animation: nv-ping 2.4s ease-out infinite;
   }
 
-  /* Button sheen: add .nv-sheen to a relatively positioned, overflow-hidden button */
-  .nv-sheen::after {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    left: 0;
-    width: 40%;
-    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
-    transform: translateX(-120%) skewX(-18deg);
-    pointer-events: none;
-  }
-  .nv-sheen:hover::after {
-    animation: nv-sheen 0.8s var(--ease-nv);
+  /* A short block that slides across a line, e.g. a "data packet" on a divider */
+  .nv-run {
+    animation: nv-run 3.2s linear infinite;
   }
 
   /* Link underline that grows from the left */
@@ -106,11 +96,11 @@
     background-image: linear-gradient(currentColor, currentColor);
     background-repeat: no-repeat;
     background-position: 0 100%;
-    background-size: 0% 1.5px;
+    background-size: 0% 2px;
     transition: background-size 0.35s var(--ease-nv);
   }
   .nv-underline:hover,
   .nv-underline:focus-visible {
-    background-size: 100% 1.5px;
+    background-size: 100% 2px;
   }
 }

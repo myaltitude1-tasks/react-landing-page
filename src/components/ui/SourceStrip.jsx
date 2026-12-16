@@ -14,9 +14,9 @@ function SourceList({ duplicate = false }) {
         return (
           <li
             key={id}
-            className="flex shrink-0 items-center gap-3 whitespace-nowrap text-sm font-medium text-text-on-dark-muted/70"
+            className="flex shrink-0 items-center gap-3 whitespace-nowrap font-display text-sm font-bold text-ink"
           >
-            <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
+            <Icon size={19} strokeWidth={2} aria-hidden="true" />
             <span>{label}</span>
           </li>
         )
@@ -25,13 +25,12 @@ function SourceList({ duplicate = false }) {
   )
 }
 
+// Ink-ruled band at the bottom of the hero. The label sits on a "line" like a station sign.
 export default function SourceStrip() {
   return (
-    <div className="border-t border-ink-600/70">
+    <div className="border-y-2 border-ink bg-white">
       <div className="container-nv flex min-h-20 flex-col items-center gap-3 py-5 sm:flex-row sm:gap-8 sm:py-0">
-        <p className="shrink-0 font-display text-xs font-semibold uppercase tracking-[0.14em] text-text-on-dark-muted">
-          {hero.sourceLabel}
-        </p>
+        <p className="eyebrow shrink-0">{hero.sourceLabel}</p>
         <div className="nv-marquee w-full min-w-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-visible motion-reduce:[mask-image:none]">
           <div className="nv-marquee-track flex w-max motion-reduce:w-full motion-reduce:flex-wrap">
             <SourceList />

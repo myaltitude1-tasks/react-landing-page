@@ -20,13 +20,10 @@ export default function CountUp({ value, label }) {
   return (
     <div ref={ref} className="min-w-0">
       <span className="sr-only">{value}</span>
-      <span
-        aria-hidden="true"
-        className="tabular block font-display text-[clamp(2rem,1.4rem+2vw,3rem)] font-bold leading-none text-text-on-dark"
-      >
+      <span aria-hidden="true" className="stat-number tabular block">
         {reducedMotion ? value : display}
       </span>
-      <span className="mt-2 block text-sm text-text-on-dark-muted">{label}</span>
+      <span className="mt-2 block text-sm font-medium text-body">{label}</span>
     </div>
   )
 }
