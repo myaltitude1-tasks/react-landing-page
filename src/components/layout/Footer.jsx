@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="surface-dark-deep border-t border-ink-600">
       <div className="container-nv py-11 sm:py-13">
-        <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.8fr_1.35fr_0.65fr] lg:gap-10">
+        <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.8fr_1.55fr_0.65fr] lg:gap-10">
           <div>
             <a
               href="#top"
@@ -59,8 +59,10 @@ export default function Footer() {
                   key={office.id}
                   className="not-italic text-xs leading-[1.6] text-text-on-dark-muted"
                 >
-                  <span className="block font-semibold text-text-on-dark">{office.company}</span>
-                  <span className="mt-1 flex items-start gap-1.5">
+                  <span className="block font-semibold text-text-on-dark xl:min-h-[2.4rem]">
+                    {office.company}
+                  </span>
+                  <span className="mt-1 flex items-start gap-1.5 xl:min-h-[3.6rem]">
                     <MapPin
                       size={14}
                       className="mt-0.5 shrink-0 text-flux-400"
