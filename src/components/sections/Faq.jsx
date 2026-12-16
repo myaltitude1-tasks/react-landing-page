@@ -12,11 +12,18 @@ export default function Faq() {
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="surface-paper section-pad">
-      <div className="container-nv">
+      <div className="container-nv grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
           <SectionHeading id="faq-title" eyebrow={faq.eyebrow} title={faq.title} />
+          <div className="mt-8 rounded-card border-2 border-ink bg-concrete p-5 sm:p-6 lg:max-w-sm">
+            <p className="font-display text-lg font-bold text-ink">Still have a question?</p>
+            <p className="mt-1 text-sm">Send it to the team and ask for a walkthrough of the concept.</p>
+            <a href="#contact" className="nv-underline mt-4 inline-flex min-h-11 items-center font-display text-sm font-bold text-cobalt-600">
+              Go to contact
+            </a>
+          </div>
         </Reveal>
-        <Reveal className="mt-10 max-w-3xl lg:mt-14">
+        <Reveal className="min-w-0" delay={0.08}>
           {faq.items.map(({ id, question, answer }) => {
             const expanded = open === id
             return (
