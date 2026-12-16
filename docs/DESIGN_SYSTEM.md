@@ -1,176 +1,188 @@
-# NuVique design system, v1
+# NuVique design system, "Line Map"
 
 Single source of truth for fonts, colors, sections, animation and imagery. The build prompt and every agent follow this file. Change a decision here first, then in code.
 
-## 1. Concept: "Confluence"
+## 1. Concept: the page is a line map
 
-Many sources, one workspace. Dark **Ink** surfaces carry the focus moments (hero, pipeline, governance, footer); light **Mist** surfaces carry the reading sections. **Flux blue** is the brand and interactive color. **Signal amber** is the single highlight (one per viewport). Four **stage colors** (blue, cyan, amber, mint) always mean Extract, Transform, Validate, Load, on the page and in every illustration.
+Data integration is a routing problem, so the page looks like a transit map: thick colored lines with 45-degree bends, stations as ink-outlined circles, tickets, a departures board. It is **light first** (white and warm concrete) with ink-black "night" sections for the focus moments, and one bright yellow highlight.
 
-Tone: precise, calm, engineering-literate. Plain claims, no hype, no guilt-free "AI magic" language.
+- A **trunk rail** runs down the left gutter on desktop (>= 1280 px). It fills with four colors as the visitor scrolls. A small station dot sits at every section heading and turns sun-yellow once passed.
+- Four **line colors** always mean the four pipeline stages: cobalt = Extract, violet = Transform, sun = Validate, emerald = Load. Vermilion is only ever an error.
+- **Sun yellow** is the one highlight: the hero highlighter, the primary button on night, the active tab, the pass-through station. At most one or two per viewport.
+- Shapes: 2 px ink outlines, 16 px radius cards, 24 px radius panels, 12 px radius buttons, tickets with notches. No gradients except the rail and no shadows except the hover lift.
+
+Tone: precise, calm, engineering-literate. Plain claims, no hype.
+
+How it differs from other landing pages: no dark gradient hero, no glow blobs, no glass cards, no stock illustrations. One idea (the line map), used consistently.
 
 ## 2. Fonts (exactly two)
 
-| Role | Family | Weights | Used for |
-|---|---|---|---|
-| Display and special | **Sora** | 600, 700 | h1 to h4, eyebrow labels, nav links, buttons, badges, stat numbers, pricing numbers, status chips |
-| Body and UI | **IBM Plex Sans** | 400, 500, 600 | paragraphs, form fields, captions, tables, FAQ answers, card text |
+| Role | Family | Used for |
+|---|---|---|
+| Display and special | **Archivo** (variable: weight 100 to 900, width 62 to 125) | h1 to h4, eyebrow and chip labels (narrow, wide-tracked caps), buttons, stat and price numbers, nav links, wordmark |
+| Body and UI | **Instrument Sans** (variable: weight 400 to 700) | paragraphs, forms, tables, captions, FAQ answers, card text |
 
-Load (index.html): `https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap`
+Self-hosted variable fonts (latin subset) in `public/fonts/`, declared in `src/styles/fonts.css`. The page makes no external font requests.
 
-No monospace web font. Pipeline names or IDs use Plex Sans 500 with `tabular-nums`.
+The width axis is the personality: headlines use an extended cut (`font-stretch` 108%), signage labels use a narrow cut (85%). No monospace font; run IDs and pipeline names use Instrument Sans 500 with `tabular-nums`.
 
 | Style | Spec |
 |---|---|
-| h1 | Sora 700, clamp(2.5rem, 1.6rem + 4.2vw, 4.5rem), line-height 1.04, tracking -0.035em |
-| h2 | Sora 700, clamp(1.875rem, 1.3rem + 2.4vw, 3rem), line-height 1.1, tracking -0.025em |
-| h3 | Sora 600, 1.25rem, line-height 1.3 |
-| Eyebrow | Sora 600, 0.75rem, uppercase, tracking 0.14em |
-| Body | Plex 400, 1rem (1.125rem lead paragraphs), line-height 1.65 |
-| Small / caption | Plex 400, 0.875rem |
-| Button | Sora 600, 0.9375rem |
-| Stat number | Sora 700, clamp(2rem, 1.4rem + 2vw, 3rem) |
+| h1 | Archivo 800, stretch 108%, clamp(2.5rem, 1.4rem + 4vw, 4rem), line-height 1, tracking -0.035em |
+| h2 | Archivo 800, stretch 108%, clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem), line-height 1.04, tracking -0.03em |
+| h3 | Archivo 700, 1.25rem, line-height 1.25 |
+| Eyebrow | Archivo 700, stretch 85%, 0.8125rem, uppercase, tracking 0.16em, with a short colored bar before it |
+| Body | Instrument Sans 400, 1rem, line-height 1.65 (lead 1.125rem) |
+| Button | Archivo 700, 0.9375rem |
+| Stat / price number | Archivo 800, stretch 108%, clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem) |
+
+All of this is already implemented in `src/styles/tokens.css` (base layer and component classes). Components must not set heading sizes. Stage colors are looked up in `src/lib/stageStyles.js`, never built from strings.
 
 ## 3. Colors
 
-All pairings below were contrast-checked (WCAG ratio in the last column).
+The default Tailwind palette is switched off in `tokens.css`; only the colors below exist.
 
 | Token | Hex | Role | Contrast |
 |---|---|---|---|
-| ink-950 | #060A15 | Hero and footer background | |
-| ink-900 | #0A1020 | Dark section background, navbar | text-on-dark 16.6:1 |
-| ink-800 | #101A33 | Cards on dark | muted-on-dark 8.5:1 |
-| ink-700 | #18254A | Hover on dark cards | |
-| ink-600 | #23325C | Borders and dividers on dark | |
-| mist-50 | #F4F6FB | Main light background | text-strong 17.3:1 |
-| mist-100 | #E9EEF8 | Alternate light background | muted 5.2:1 |
-| mist-200 | #D5DCEC | Borders on light | |
-| white | #FFFFFF | Cards on light, alternate sections | muted 6.1:1 |
-| text-strong | #0A1126 | Headings on light | |
-| text-body | #35415E | Body on light | 9.4:1 on mist-50 |
-| text-muted | #56627F | Captions on light | 5.6:1 on mist-50 |
-| text-on-dark | #EAF0FF | Headings and strong text on dark | 16.6:1 on ink-900 |
-| text-on-dark-muted | #A9B6D6 | Body on dark | 9.3:1 on ink-900 |
-| flux-400 | #6F8DFF | Brand on dark: links, eyebrow, focus | 6.3:1 on ink-900 |
-| flux-500 | #4A6CFF | Glows and fills only, never text | |
-| flux-600 | #2447E6 | Brand on light: links, primary button | 6.7:1 on white (white text on it 6.7:1) |
-| flux-700 | #1C38C4 | Hover on light primary | 8.7:1 with white text |
-| signal-400 | #FFB020 | Amber highlight, CTA on dark | 10.4:1 on ink-900; ink text on it 10.2:1 |
-| signal-300 | #FFC95C | Amber hover | |
-| signal-700 | #8A5300 | Only amber allowed as text on light | 6.3:1 on white |
-| stage colors | #6F8DFF, #35C9E8, #FFB020, #34D9A6 | Extract, Transform, Validate, Load | 6.3 to 10.5:1 on ink-900 |
-| success-400 / 700 | #34D9A6 / #0B7A5C | Success on dark / on light | 10.5:1 / 5.3:1 |
-| danger-400 / 700 | #FF6B7D / #C42B44 | Failed on dark / on light | 6.9:1 / 5.6:1 |
-| cyan-400 / 700 | #35C9E8 / #0E86A8 | Graphics only (no text) | |
+| paper / white | #FFFFFF | Main light background, cards | ink on paper 18.9:1 |
+| concrete | #F1F2EE | Alternate light background | ink 16.8:1, muted 5.3:1 |
+| concrete-200 | #E6E8E2 | Skeleton and track fills | |
+| rule | #D8DBD3 | Hairlines on light, ticket perforation | |
+| ink | #0E1116 | Text on light, night background, outlines | on white 18.9:1 |
+| ink-800 | #1A1F27 | Cards on night | on-night-muted 7.6:1 |
+| ink-600 | #2B323C | Hairlines on night | |
+| ink-500 | #3A424E | Ghost button border on night | |
+| body | #3B424D | Body text on light | 10.1:1 on white, 9.0:1 on concrete |
+| muted | #5C6470 | Captions on light | 6.0:1 on white, 5.3:1 on concrete |
+| on-night | #F4F5F2 | Headings on night | 17.3:1 |
+| on-night-muted | #A9B0BA | Body on night | 8.7:1 |
+| rail | #8A919C | Rail track (decorative) | |
+| cobalt-600 | #2447F0 | Links, text accents on light; (white text on it 6.5:1) | 6.5:1 on white |
+| cobalt-700 | #1B3BD0 | Hover (white text on it 8.1:1) | |
+| cobalt-500 | #2F5BFF | Graphics on light, focus ring, stage Extract | 5.2:1 on white |
+| cobalt-300 / 400 | #7F9BFF / #6F8DFF | Text / graphics on night | 7.2:1 on ink |
+| violet-500 | #8B4DFF | Stage Transform graphics on light | 4.6:1 on white |
+| violet-700 | #6A2FD6 | Violet as text or chip fill on light | 7.0:1 on white |
+| violet-300 / 400 | #B28CFF / #A97FFF | On night | 7.3:1 on ink |
+| sun | #FFC21A | Highlight fills, highlighter, graphics on night; ink text on it 11.7:1 | |
+| sun-600 | #F2A100 | Stage Validate graphics on light | |
+| sun-800 | #7A5200 | The only sun-family text on light | 6.9:1 on white |
+| emerald-500 | #0A9E5C | Stage Load graphics on light | |
+| emerald-700 | #06774A | Emerald as text or chip fill on light | 5.6:1 on white |
+| emerald-400 | #2ED08A | On night | 9.5:1 on ink |
+| vermilion-600 | #D42A10 | Error fills (white text 5.1:1) | |
+| vermilion-700 | #C8321A | Error text on light | 5.4:1 |
+| vermilion-400 | #FF6A4D | Error on night | 6.7:1 on ink |
 
-Stage colors are never the only signal: each stage also carries a number (1 to 4) and a label, so the palette works for color-blind visitors.
+Rules that keep it accessible:
 
-### Rules
+- **Sun on white is only 1.6:1**, so sun never carries meaning alone on a light surface. Stations have ink outlines, chips carry text, bars carry values, and the highlighter sits behind ink text.
+- Never use `cobalt-300/400`, `violet-300/400`, `sun` or `emerald-400` as text on a light surface. Never use `cobalt-600` text on night.
+- Color is never the only signal: statuses are text plus color, stages are numbers plus names.
+- Focus ring: 3 px cobalt-500 on light, cobalt-300 on night (set globally).
 
-1. One amber element per dark viewport (the primary CTA). Amber is never text on light backgrounds.
-2. Primary button: amber with ink text on dark, flux-600 with white text on light.
-3. Never put flux-400 text on a light surface or flux-600 text on a dark one.
-4. Body text is text-body on light and text-on-dark-muted on dark; only headings and key figures use the strongest text color.
+### Color by place
 
-## 4. Color by place
+| Place | Surface | Accent |
+|---|---|---|
+| Navbar | ink, always solid | links on-night-muted, active link on-night with a sun bar, "Book a demo" `btn-sun` |
+| Hero | paper + grid-paper pattern | marker on "one map.", `btn-ink` and `btn-ghost`, art in the four line colors |
+| Problem | concrete | tiles in extract / transform / validate colors on hover |
+| Features | paper | `card-line` + tiles |
+| How it works | night + grid-paper-night | route art, stage-colored step numbers |
+| Demo | concrete | ink-outlined window, active module `bg-sun`, status chips |
+| Use cases | paper | `card-line`, cobalt-600 links |
+| Governance | night | `card-night`, run-history board |
+| Pricing | concrete | tickets; featured ticket is ink with a sun chip and `btn-sun` |
+| FAQ | paper | ink hairlines, sun-filled open toggle |
+| Final CTA | paper, with an ink panel | line-bundle-night band, `btn-sun` |
+| Footer | night | on-night-muted links, sun hover |
 
-| Place | Background | Heading / text | Accent and details |
+## 4. Sections (main page, in order)
+
+| # | Section | id | Surface | Art |
+|---|---|---|---|---|
+| 1 | Navbar | | ink, always solid | wordmark |
+| 2 | Hero | top | paper + grid-paper | `hero-line-map` (+ mobile) |
+| 3 | About (problem) | about | concrete | `sources-scattered-light` |
+| 4 | Features | product | paper | tiles + night "Data quality" panel with `line-bundle-night` |
+| 5 | How it works | how-it-works | night | `route-stages-night` (lg and up), vertical step list below |
+| 6 | Demo (static sample) | demo | concrete | `workspace-preview-light` in a window frame |
+| 7 | Workspace structure | workspace | paper | tiles |
+| 8 | Use cases | use-cases | concrete | tiles |
+| 9 | Testimonials | testimonials | paper | portraits |
+| 10 | Governance | governance | night | `run-board-night` (sm and up) |
+| 11 | Pricing | pricing | concrete | tickets |
+| 12 | FAQ | faq | paper | none |
+| 13 | Contact | contact | concrete | form |
+| 14 | Demo request (CTA) | cta | paper + ink panel | `line-bundle-night` |
+| | Footer | | night | wordmark |
+
+Floating: the cookie/storage notice and the local "Ask NuVique" guide (both night-styled, sun buttons).
+
+## 5. Animation catalogue
+
+Everything respects `prefers-reduced-motion` (CSS media queries inside the SVGs and `motion.css`, and `<MotionConfig reducedMotion="user">` in React). With "reduce motion" on, every element shows its final state.
+
+| Id | Where | What | Source |
 |---|---|---|---|
-| Navbar (always dark) | transparent over hero, then ink-900 at 85% + blur + ink-600 bottom border after 20px scroll | links text-on-dark-muted, hover text-on-dark | active link flux-400 with a 4px amber dot; "Book a demo" amber button; mobile panel ink-900 |
-| Hero | ink-950, `bg-dots-dark`, glow-blue top-right, glow-amber bottom-left at 70% | h1 text-on-dark with the key phrase in `text-gradient`; sub text-on-dark-muted | badge: ink-800 fill, ink-600 border, flux-400 text, amber live dot; primary CTA amber; secondary ghost (ink-600 border) |
-| Hero stats and source strip | ink-900 band, top border ink-600 | numbers text-on-dark, labels muted | category icons text-on-dark-muted at 70%; marquee fades at both edges |
-| Problem | mist-50 | h2 text-strong, body text-body | white cards, mist-200 border, shadow-card; icon tile flux-600 at 10%; closing line bold text-strong |
-| Features | white | as above | cards on mist-50; hover: white, shadow-lift, flux-600 border at 30%, icon tile turns flux-600 with white icon; spotlight panel on mist-100 |
-| How it works | ink-900 + `bg-blueprint-dark` | h2 text-on-dark | stage numbers and rail use the four stage colors |
-| Demo | mist-100 | h2 text-strong | demo frame white, mist-200 border, shadow-lift; segmented control (later): white track, active flux-600 with white text |
-| Use cases | white | as Problem | role cards mist-50; "See the workflow" link flux-600 with `nv-underline` |
-| Governance | ink-900 | h2 text-on-dark | check icons success-400; audit log illustration on the right |
-| Pricing | mist-50 | as Problem | plan cards white; featured plan ink-900 with amber "Most popular" badge and flux-400 checks; yearly badge success-700 on success at 12% |
-| FAQ | white | as Problem | items separated by mist-200; open item gets a 3px flux-600 left border; plus icon flux-600 |
-| Final CTA | mist-50 section holding a rounded-3xl ink-900 panel | headline text-on-dark | glow-blue left, glow-amber right (`nv-drift`), `bg-blueprint-dark` overlay at 60%; input ink-800 / ink-600 border; amber submit |
-| Footer | ink-950 | logo on-dark, links text-on-dark-muted, hover text-on-dark | dividers ink-600; legal text muted at 80% |
+| B1 | Hero text | staggered fade-up on load | `stagger` + `fadeUp` |
+| B2 | Hero headline | highlighter bar draws under "one map." | `.marker` in motion.css |
+| B3 | Hero art | routes draw in, stations pop, white packets travel the lines, hub pulses | inside the SVG |
+| B4 | Section content | fade up once on scroll | `Reveal` |
+| B5 | Trunk rail | four-color line reveals with scroll; stations turn yellow | `Rail`, `Station` |
+| B6 | Hero stats | count up once | `CountUp` |
+| B7 | Source strip | marquee, pauses on hover | `.nv-marquee-track` |
+| B8 | Cards | lift 4 px, tile fills with its stage color | `.card-line`, `.tile` |
+| B9 | Buttons | color swap, press scale | `.btn` |
+| B10 | How it works | route draws, stations pop, packets travel | `route-stages-night.svg` |
+| B11 | Demo | tab panel cross-fade, bars grow | `tabPanel`, `DemoBars` |
+| B12 | Governance | split-flap board: one row flips from RUNNING to SUCCESS | `run-board-night.svg` |
+| B13 | Pricing | price number swaps | `priceSwap` |
+| B14 | FAQ | panel height, toggle rotates | `accordionPanel` |
+| B15 | Links | underline grows from the left | `.nv-underline` |
+| B16 | Problem art | broken links float gently | `sources-scattered-light.svg` |
 
-## 5. Sections (12, in order)
+Rules: only `opacity` and `transform` (plus panel height, and the highlighter's `background-size`); 0.25 to 0.7 s; curve `cubic-bezier(0.22, 1, 0.36, 1)` (`--ease-nv`).
 
-| # | id | Section | Surface | Visual | Source in the brief |
-|---|---|---|---|---|---|
-| 1 | n/a | Navbar | dark, sticky | logo-full-dark | n/a |
-| 2 | top | Hero | ink-950 | hero-confluence (inline, animated) | 1.2 objective, 2.2 landing page |
-| 3 | problem | Problem | mist-50 | sources-scattered-light | 1.3 core business problem |
-| 4 | product | Features | white | quality-gauge-light (spotlight) | 3.1 to 3.5 functional requirements |
-| 5 | how-it-works | How it works | ink-900 | pipeline-stages-dark (inline, rail draws on scroll) | 3.2 pipeline stages: extract, transform, validate, load |
-| 6 | demo | Demo (see contract below) | mist-100 | workspace-preview-light (placeholder) | tier demo, designed later |
-| 7 | use-cases | Use cases | white | role icons (Lucide) | 1.3 target users |
-| 8 | governance | Governance and traceability | ink-900 | governance-audit-dark | 5.3 governance and enterprise readiness |
-| 9 | pricing | Pricing | mist-50 | none | 1.3 monetization |
-| 10 | faq | FAQ | white | none | scope clarifications |
-| 11 | cta | Final call to action | mist-50 + ink panel | glow patterns | n/a |
-| 12 | n/a | Footer | ink-950 | logo-full-dark | company details |
+## 6. Assets (all original, all SVG except the social image)
 
-This replaces the earlier technical showcase; no references to the retired technology may appear on the page.
+| File | Size | Use |
+|---|---|---|
+| `brand/logo-full-light.svg`, `logo-full-night.svg` | | wordmark with mark (ink on light, white on night) |
+| `brand/logo-mark-light.svg`, `logo-mark-night.svg` | 48 x 48 | mark only |
+| `brand/favicon.svg`, `public/favicon.svg` | 48 x 48 | sun tile with the mark |
+| `hero/hero-line-map.svg` | 960 x 614 | hero art, tablet and desktop |
+| `hero/hero-line-map-mobile.svg` | 480 x 790 | hero art, phones (vertical) |
+| `illustrations/sources-scattered-light.svg` | 800 x 520 | Problem; five source nodes with broken links; contains no text |
+| `illustrations/route-stages-night.svg` | 1200 x 310 | How it works (lg and up) |
+| `illustrations/route-stages-light.svg` | 1200 x 310 | spare, same art for a light surface |
+| `illustrations/run-board-night.svg` | 760 x 560 | Governance; split-flap run history, sample data |
+| `illustrations/workspace-preview-light.svg`, `-night.svg` | 1200 x 760 | Demo section (light version is used; below lg it scrolls sideways inside its window) |
+| `patterns/grid-paper-light.svg`, `-night.svg` | 48 x 48 tile | hero and night sections (`bg-grid-paper`, `bg-grid-night`) |
+| `patterns/diagonal-light.svg` | 16 x 16 tile | optional hatching (`bg-diagonal`) |
+| `patterns/line-bundle-light.svg`, `-night.svg` | 1440 x 140 | four-line band (`bg-bundle-light`, `bg-bundle-night`) |
+| `public/og-image.png` | 1200 x 630 | social preview ("Many sources, one workspace.") |
 
-### Demo section contract (design deferred)
+Every animated SVG is inlined with `InlineSvg` (`?raw` import) so the page's reduced-motion setting applies and the animation starts when it scrolls into view. Inline each file at most once per page (the SVGs use unique id and class prefixes: hb, hv, rt, rb, sb, wp).
 
-- File `src/components/sections/Demo.jsx`, content in `src/data/demo.js`, id `demo`.
-- It represents what a customer gets on their plan tier. For now render the placeholder: `workspace-preview-light` inside a rounded frame, a visible "Sample data" label, a short headline and three bullets from `data/demo.js`.
-- Build `Demo.jsx` so the visual area is one swappable child, and keep a `tiers` array in `data/demo.js` (Starter, Growth, Enterprise) with the modules each unlocks. A tier selector can then be added later without touching the layout.
-- Everything shown is hard-coded sample data. No claim of live connections, streaming or processing.
+## 7. Where each illustration may appear (minimum widths)
 
-## 6. Animation catalogue
+SVG text scales with the image, so each piece has a minimum display width.
 
-Defaults: 0.25 to 0.7 s, ease `cubic-bezier(.22,1,.36,1)`, opacity and transform only. With reduced motion on, every item below shows its final state.
+| Illustration | Rule |
+|---|---|
+| `hero-line-map.svg` | `hidden md:block`; below `xl` it sits under the text with `max-w-3xl`; at `xl` it is the right column |
+| `hero-line-map-mobile.svg` | `md:hidden`, `mx-auto max-w-sm` |
+| `sources-scattered-light.svg` | all widths |
+| `route-stages-night.svg` | `hidden lg:block`; below `lg` use the vertical step list |
+| `run-board-night.svg` | `hidden sm:block` |
+| `workspace-preview-light.svg` | min width 820 px; below lg it scrolls sideways inside the window frame |
 
-| # | Where | Effect | Trigger | Implementation |
-|---|---|---|---|---|
-| A1 | Hero text | Badge, h1 lines, subtext, buttons stagger up 24px | page load | Motion `stagger(0.08)` + `fadeUp` |
-| A2 | Hero art | Dashed lanes flow (1.6 s), data packets travel (3.6 s and 2.8 s), hub pulses (3.2 s), orbit rings turn (90 s and 140 s) | loops after nodes enter (0.7 s, 0.09 s stagger) | built into hero-confluence.svg |
-| A3 | Every section | Fade up 24px | enters viewport, once | Motion `fadeUp` + `viewportOnce` |
-| A4 | Hero stats | Count up | enters viewport, once | Motion `animate`, 1.6 s |
-| A5 | Source strip | Slow marquee, 40 s | loops, pauses on hover | `nv-marquee-track` |
-| A6 | Navbar | Blur and border appear | scroll past 20px | `useScrolled` hook, 250 ms |
-| A7 | Cards | Lift 4px, shadow grows, icon tile fills | hover and focus | Tailwind transition, 250 ms |
-| A8 | Buttons | Lift 1px, sheen sweep (amber and blue) | hover; press scales to 0.98 | `nv-sheen` |
-| A9 | How it works | Rail draws left to right (1.8 s), stage cards stagger (0.15 s), amber packet loops (7 s) | enters viewport | pipeline-stages-dark.svg inlined |
-| A10 | Demo | Cards stagger in, bars grow (0.9 s), "Running" chip blinks | enters viewport | workspace-preview.svg inlined; real tabs use `tabPanel` |
-| A11 | Quality spotlight | Ring and three bars draw (1.6 s) | enters viewport | quality-gauge-light.svg inlined |
-| A12 | Governance | Log rows slide in (0.14 s stagger), newest dot pulses (2.4 s) | enters viewport | governance-audit-dark.svg inlined |
-| A13 | Problem art | Nodes float (6 s, offset), red X marks blink | loops | sources-scattered-light.svg |
-| A14 | Pricing | Price number swaps, yearly badge pops | toggle change | Motion `priceSwap` |
-| A15 | FAQ | Panel height eases open, plus icon turns 45 degrees | click or Enter | Motion `accordionPanel` |
-| A16 | Final CTA | Glows drift slowly | loops, 12 s | `nv-drift` |
+## 8. Spacing, shape and layout
 
-## 7. Images and assets
-
-All graphics are original SVG, generated for NuVique. Text inside them is converted to outlines, so they look the same with or without the web fonts. No stock photography, no third-party marks, so there is no license to check. Fonts are SIL OFL (Google Fonts). UI icons come from Lucide (ISC).
-
-| File | Size | Used in | Theme | How to use |
-|---|---|---|---|---|
-| brand/logo-full-dark.svg | 195x48 | Navbar, footer, OG | dark | `<Logo variant="on-dark" />` |
-| brand/logo-full-light.svg | 195x48 | light headers, emails | light | `<Logo variant="on-light" />` |
-| brand/logo-mark.svg | 48x48 | small badges, loading | both | `<Logo variant="mark" />` |
-| brand/favicon.svg, public/favicon.svg | 48x48 | browser tab | dark tile | `<link rel="icon" type="image/svg+xml">` |
-| public/og-image.png | 1200x630 | social previews | dark | `og:image` and `twitter:image` |
-| hero/hero-confluence.svg | 960x720 | Hero | dark | `InlineSvg`, label "Data sources flowing into one workspace" |
-| illustrations/sources-scattered-light / dark | 800x520 | Problem | both | `InlineSvg`, decorative |
-| illustrations/quality-gauge-light / dark | 760x420 | Features spotlight | both | `InlineSvg`; show an "Illustrative sample data" caption nearby |
-| illustrations/pipeline-stages-dark / light | 1200x380 | How it works | both | `InlineSvg`; on mobile show it in a horizontally scrollable box or switch to the vertical step list |
-| illustrations/workspace-preview-light / dark | 1200x760 | Demo placeholder | both | `InlineSvg`, label "Sample NuVique workspace" |
-| illustrations/governance-audit-dark / light | 720x520 | Governance | both | `InlineSvg`, label "Sample activity log" |
-| patterns/grid-dots-dark / light | 24x24 tile | Hero, CTA | both | CSS `bg-dots-dark`, `bg-dots-light` |
-| patterns/blueprint-dark / light | 64x64 tile | How it works, CTA | both | CSS `bg-blueprint-dark`, `bg-blueprint-light` |
-| patterns/glow-blue, glow-amber | 900x900 | Hero, CTA | dark | CSS `bg-glow-blue`, `bg-glow-amber` on absolutely positioned, `pointer-events-none` divs |
-
-Animated SVGs must be inlined with `InlineSvg`, not used as `<img>`: inline is what guarantees the page's reduced-motion setting applies and lets the animation start on scroll.
-
-## 8. Space, shape, elevation
-
-- Section padding 64px mobile, 96px desktop. Content width 1200px, side padding 20px (32px from 640px).
-- Radius: cards 16px, buttons 12px, chips and badges fully round, panels (CTA, demo frame) 24px.
-- Shadows: `shadow-card` for cards at rest, `shadow-lift` on hover and for the demo frame. Dark cards use a border instead of a shadow.
-- Tap targets 44px minimum. Breakpoints as in the roadmap doc: 640, 768, 1024, 1280. Test at 360, 390, 768, 1024, 1440.
-
-## 9. Content integrity (carried over from the brief)
-
-- No references to the retired technology anywhere.
-- The product documents and reviews integrations. Do not claim live connectors, streaming, automated ingestion or hardware acceleration; the brief places those outside the core scope. "Data integration and processing management" is the accurate wording.
-- Every number in an illustration or the demo is sample data and is labeled so.
-- No invented customer logos, testimonials or certifications.
+- Container: max 1200 px, side padding 20 px (32 px from 640 px). Section padding 72 px (112 px from 1024 px).
+- Breakpoints: sm 640, md 768, lg 1024, xl 1280. Test widths: 360, 390, 768, 1024, 1440.
+- The rail needs 1280 px: the heading wrapper of each section must start at the container's left edge and be `position: relative`, and `Station` goes first inside it.
+- Radius: cards 16, panels 24, buttons 12, chips pill. Outlines: 2 px ink on light, 2 px ink-600 on night.
+- Tap targets at least 44 px (buttons are 48 px).

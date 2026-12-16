@@ -1,82 +1,94 @@
 /* ==========================================================================
-   NuVique design tokens (Tailwind CSS v4)
-   Import order in src/index.css:
+   NuVique design tokens, Direction B "Line Map" (Tailwind CSS v4)
+   src/index.css:
      @import "tailwindcss";
      @import "./styles/tokens.css";
      @import "./styles/motion.css";
    Fonts are self-hosted in public/fonts and loaded from src/styles/fonts.css.
+   The default Tailwind palette is reset below, so only these colors exist.
    ========================================================================== */
 
 @theme {
-  /* Ink: dark surfaces */
-  --color-ink-950: #060a15;
-  --color-ink-900: #0a1020;
-  --color-ink-800: #101a33;
-  --color-ink-700: #18254a;
-  --color-ink-600: #23325c; /* borders on dark */
+  --color-*: initial;
 
-  /* Mist: light surfaces */
-  --color-mist-50: #f4f6fb;
-  --color-mist-100: #e9eef8;
-  --color-mist-200: #d5dcec; /* borders on light */
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Light surfaces */
+  --color-paper: #ffffff;
+  --color-concrete: #f1f2ee; /* alternate section */
+  --color-concrete-200: #e6e8e2;
+  --color-rule: #d8dbd3; /* hairlines on light */
+
+  /* Ink and night surfaces */
+  --color-ink: #0e1116; /* text on light, night section background */
+  --color-ink-800: #1a1f27; /* cards on night */
+  --color-ink-600: #2b323c; /* hairlines on night */
+  --color-ink-500: #3a424e;
 
   /* Text */
-  --color-text-strong: #0a1126;
-  --color-text-body: #35415e;
-  --color-text-muted: #56627f;
-  --color-text-on-dark: #eaf0ff;
-  --color-text-on-dark-muted: #a9b6d6;
+  --color-body: #3b424d;
+  --color-muted: #5c6470;
+  --color-on-night: #f4f5f2;
+  --color-on-night-muted: #a9b0ba;
+  --color-rail: #8a919c;
 
-  /* Brand: Flux blue (links, primary buttons on light, focus) */
-  --color-flux-400: #6f8dff; /* on dark */
-  --color-flux-500: #4a6cff; /* glows and fills only, never text */
-  --color-flux-600: #2447e6; /* on light */
-  --color-flux-700: #1c38c4; /* hover on light */
+  /* Stage 1 Extract: cobalt (also links and focus) */
+  --color-cobalt-300: #7f9bff; /* text on night */
+  --color-cobalt-400: #6f8dff; /* graphics on night */
+  --color-cobalt-500: #2f5bff; /* graphics on light */
+  --color-cobalt-600: #2447f0; /* text and buttons on light */
+  --color-cobalt-700: #1b3bd0; /* hover */
 
-  /* Signal amber (one highlight per viewport; never text on light) */
-  --color-signal-300: #ffc95c;
-  --color-signal-400: #ffb020;
-  --color-signal-700: #8a5300; /* only amber allowed as text on light */
+  /* Stage 2 Transform: violet */
+  --color-violet-300: #b28cff;
+  --color-violet-400: #a97fff;
+  --color-violet-500: #8b4dff;
+  --color-violet-700: #6a2fd6;
 
-  /* Pipeline stages: the same four colors everywhere */
-  --color-stage-extract: #6f8dff;
-  --color-stage-transform: #35c9e8;
-  --color-stage-validate: #ffb020;
-  --color-stage-load: #34d9a6;
+  /* Stage 3 Validate and the single highlight: sun */
+  --color-sun: #ffc21a; /* fills, highlighter, graphics on night */
+  --color-sun-600: #f2a100; /* graphics on light */
+  --color-sun-800: #7a5200; /* the only sun-family text allowed on light */
 
-  /* Status */
-  --color-success-400: #34d9a6;
-  --color-success-700: #0b7a5c;
-  --color-danger-400: #ff6b7d;
-  --color-danger-700: #c42b44;
-  --color-cyan-400: #35c9e8;
-  --color-cyan-700: #0e86a8; /* graphics only on light */
+  /* Stage 4 Load and success: emerald */
+  --color-emerald-400: #2ed08a;
+  --color-emerald-500: #0a9e5c;
+  --color-emerald-700: #06774a;
+
+  /* Errors: vermilion (never a stage color) */
+  --color-vermilion-400: #ff6a4d;
+  --color-vermilion-600: #d42a10; /* fills with white text */
+  --color-vermilion-700: #c8321a; /* text on light */
+
+  /* Stage aliases: use these names in code so the meaning stays visible */
+  --color-stage-extract: var(--color-cobalt-500);
+  --color-stage-transform: var(--color-violet-500);
+  --color-stage-validate: var(--color-sun-600);
+  --color-stage-load: var(--color-emerald-500);
 
   /* Fonts: exactly two families */
-  --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Shape and elevation */
   --radius-card: 16px;
+  --radius-panel: 24px;
   --radius-button: 12px;
-  --shadow-card: 0 1px 2px rgb(10 17 38 / 0.06), 0 12px 28px -14px rgb(10 17 38 / 0.16);
-  --shadow-lift: 0 2px 4px rgb(10 17 38 / 0.06), 0 22px 44px -18px rgb(10 17 38 / 0.28);
-  --shadow-glow-amber: 0 0 0 1px rgb(255 176 32 / 0.5), 0 10px 32px -8px rgb(255 176 32 / 0.45);
-
-  /* Motion */
+  --shadow-lift: 0 18px 40px -22px rgb(14 17 22 / 0.45);
   --ease-nv: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px; /* sticky navbar height */
+    scroll-padding-top: 88px; /* sticky navbar */
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background: var(--color-mist-50);
-    color: var(--color-text-body);
+    background: var(--color-paper);
+    color: var(--color-body);
     font-family: var(--font-body);
+    font-size: 1rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -86,35 +98,38 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    color: var(--color-text-strong);
+    color: var(--color-ink);
     text-wrap: balance;
   }
   h1 {
-    font-weight: 700;
-    font-size: clamp(2.5rem, 1.6rem + 4.2vw, 4.5rem);
-    line-height: 1.04;
+    font-weight: 800;
+    font-stretch: 108%;
+    font-size: clamp(2.5rem, 1.4rem + 4vw, 4rem);
+    line-height: 1;
     letter-spacing: -0.035em;
   }
   h2 {
-    font-weight: 700;
-    font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+    font-weight: 800;
+    font-stretch: 108%;
+    font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
   }
   h3 {
-    font-weight: 600;
+    font-weight: 700;
+    font-stretch: 100%;
     font-size: 1.25rem;
-    line-height: 1.3;
+    line-height: 1.25;
     letter-spacing: -0.01em;
   }
   :focus-visible {
-    outline: 2px solid var(--color-flux-500);
+    outline: 3px solid var(--color-cobalt-500);
     outline-offset: 3px;
     border-radius: 6px;
   }
   ::selection {
-    background: var(--color-flux-600);
-    color: #fff;
+    background: var(--color-sun);
+    color: var(--color-ink);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -124,34 +139,25 @@
 }
 
 @layer components {
-  /* Surfaces: put one of these on every <section> */
-  .surface-dark {
-    background: var(--color-ink-900);
-    color: var(--color-text-on-dark-muted);
+  /* ---- Surfaces: one per <section> -------------------------------- */
+  .surface-paper {
+    background: var(--color-paper);
   }
-  .surface-dark-deep {
-    background: var(--color-ink-950);
-    color: var(--color-text-on-dark-muted);
+  .surface-concrete {
+    background: var(--color-concrete);
   }
-  .surface-dark :is(h1, h2, h3, h4),
-  .surface-dark-deep :is(h1, h2, h3, h4) {
-    color: var(--color-text-on-dark);
+  .surface-night {
+    background: var(--color-ink);
+    color: var(--color-on-night-muted);
   }
-  .surface-dark :focus-visible,
-  .surface-dark-deep :focus-visible {
-    outline-color: var(--color-flux-400);
+  .surface-night :is(h1, h2, h3, h4) {
+    color: var(--color-on-night);
   }
-  .surface-light {
-    background: var(--color-mist-50);
-  }
-  .surface-white {
-    background: #fff;
-  }
-  .surface-mist {
-    background: var(--color-mist-100);
+  .surface-night :focus-visible {
+    outline-color: var(--color-cobalt-300);
   }
 
-  /* Layout */
+  /* ---- Layout ------------------------------------------------------ */
   .container-nv {
     width: 100%;
     max-width: 1200px;
@@ -159,7 +165,7 @@
     padding-inline: 20px;
   }
   .section-pad {
-    padding-block: 64px;
+    padding-block: 72px;
   }
   @media (min-width: 640px) {
     .container-nv {
@@ -168,68 +174,330 @@
   }
   @media (min-width: 1024px) {
     .section-pad {
-      padding-block: 96px;
+      padding-block: 112px;
     }
   }
 
-  /* Type helpers */
+  /* ---- Type helpers ------------------------------------------------ */
   .eyebrow {
+    display: inline-flex;
+    align-items: center;
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
+    font-weight: 700;
+    font-stretch: 85%;
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--color-flux-600);
+    color: var(--color-ink);
   }
-  .surface-dark .eyebrow,
-  .surface-dark-deep .eyebrow {
-    color: var(--color-flux-400);
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 4px;
+    margin-right: 10px;
+    border-radius: 2px;
+    background: var(--color-cobalt-500);
   }
-  .text-gradient {
-    background-image: linear-gradient(90deg, var(--color-flux-400), var(--color-cyan-400));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .surface-night .eyebrow {
+    color: var(--color-on-night);
+  }
+  .surface-night .eyebrow::before {
+    background: var(--color-sun);
+  }
+  .lead {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-body);
+  }
+  .surface-night .lead {
+    color: var(--color-on-night-muted);
   }
   .tabular {
     font-variant-numeric: tabular-nums;
   }
-
-  /* Cards */
-  .card-light {
-    background: #fff;
-    border: 1px solid var(--color-mist-200);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
+  .stat-number {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 108%;
+    font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
   }
-  .card-dark {
+  .surface-night .stat-number {
+    color: var(--color-on-night);
+  }
+
+  /* Highlighter on one key phrase per page section (the hero headline) */
+  .marker {
+    background-image: linear-gradient(var(--color-sun), var(--color-sun));
+    background-repeat: no-repeat;
+    background-position: 0 90%;
+    background-size: 100% 0.36em;
+    color: var(--color-ink);
+    padding-inline: 0.04em;
+  }
+  .surface-night .marker {
+    color: var(--color-on-night);
+  }
+
+  /* ---- Buttons ------------------------------------------------------ */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-button);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 100%;
+    font-size: 0.9375rem;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-nv),
+      color 0.2s var(--ease-nv),
+      border-color 0.2s var(--ease-nv),
+      transform 0.2s var(--ease-nv);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-ink:hover {
+    background: var(--color-cobalt-700);
+  }
+  .btn-sun {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  .btn-sun:hover {
+    background: #ffd04d;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-ghost-night {
+    background: transparent;
+    color: var(--color-on-night);
+    border-color: var(--color-ink-500);
+  }
+  .btn-ghost-night:hover {
+    border-color: var(--color-on-night);
+  }
+
+  /* ---- Cards and chips --------------------------------------------- */
+  .card-line {
+    background: var(--color-paper);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-card);
+    transition:
+      transform 0.25s var(--ease-nv),
+      box-shadow 0.25s var(--ease-nv);
+  }
+  .card-line:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+  .card-night {
     background: var(--color-ink-800);
-    border: 1px solid var(--color-ink-600);
+    border: 2px solid var(--color-ink-600);
     border-radius: var(--radius-card);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 85%;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
-  /* Background patterns (paths are relative to this file) */
-  .bg-dots-dark {
-    background-image: url('../assets/patterns/grid-dots-dark.svg');
+  /* Icon tile: stage color is set with the tile modifiers */
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--color-ink);
+    border-radius: 14px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    transition:
+      background-color 0.25s var(--ease-nv),
+      color 0.25s var(--ease-nv);
   }
-  .bg-dots-light {
-    background-image: url('../assets/patterns/grid-dots-light.svg');
+  .tile-extract {
+    --tile: var(--color-cobalt-500);
+    --tile-fg: #fff;
   }
-  .bg-blueprint-dark {
-    background-image: url('../assets/patterns/blueprint-dark.svg');
+  .tile-transform {
+    --tile: var(--color-violet-500);
+    --tile-fg: #fff;
   }
-  .bg-blueprint-light {
-    background-image: url('../assets/patterns/blueprint-light.svg');
+  .tile-validate {
+    --tile: var(--color-sun);
   }
-  .bg-glow-blue {
-    background-image: url('../assets/patterns/glow-blue.svg');
+  .tile-load {
+    --tile: var(--color-emerald-500);
+    --tile-fg: #fff;
+  }
+  .card-line:hover .tile,
+  .card-line:focus-within .tile {
+    background: var(--tile, var(--color-sun));
+    color: var(--tile-fg, var(--color-ink));
+  }
+  .card-line:focus-within {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* ---- Ticket (pricing) --------------------------------------------- */
+  .ticket {
+    --ticket-bg: var(--color-concrete); /* set to the section background */
+    --notch-y: 66%;
+    position: relative;
+    background: var(--color-paper);
+    border: 2px solid var(--color-ink);
+    border-radius: 20px;
+  }
+  .ticket::before,
+  .ticket::after {
+    content: "";
+    position: absolute;
+    top: var(--notch-y);
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
+    border-radius: 50%;
+    background: var(--ticket-bg);
+    border: 2px solid var(--color-ink);
+  }
+  .ticket::before {
+    left: -18px;
+    clip-path: inset(0 0 0 50%);
+  }
+  .ticket::after {
+    right: -18px;
+    clip-path: inset(0 50% 0 0);
+  }
+  .ticket-perf {
+    border-top: 2px dashed var(--color-rule);
+  }
+  .ticket-ink {
+    background: var(--color-ink);
+    color: var(--color-on-night-muted);
+  }
+  .ticket-ink :is(h3, .stat-number) {
+    color: var(--color-on-night);
+  }
+  .ticket-ink .ticket-perf {
+    border-top-color: var(--color-ink-600);
+  }
+
+  /* ---- Trunk rail (desktop only, >= 1280px) ------------------------- */
+  .rail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 605px);
+    width: 2px;
+    display: none;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @media (min-width: 1280px) {
+    .rail {
+      display: block;
+    }
+  }
+  .rail-track {
+    position: absolute;
+    inset: 0;
+    background: var(--color-rail);
+    opacity: 0.45;
+  }
+  .rail-fill {
+    position: absolute;
+    inset: 0;
+    /* four hard color blocks, like the colored lines of a transit map (no blending) */
+    background: linear-gradient(
+      to bottom,
+      var(--color-cobalt-500) 0 25%,
+      var(--color-violet-500) 25% 50%,
+      var(--color-sun) 50% 75%,
+      var(--color-emerald-500) 75% 100%
+    );
+  }
+  /* The station sits in a heading wrapper that has position: relative. */
+  .station {
+    display: none;
+    position: absolute;
+    left: -43px;
+    top: 0.4em;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-paper);
+    border: 3px solid var(--color-ink);
+    transition: background-color 0.35s var(--ease-nv), transform 0.35s var(--ease-nv);
+    z-index: 2;
+  }
+  @media (min-width: 1280px) {
+    .station {
+      display: block;
+    }
+  }
+  .station[data-passed="true"] {
+    background: var(--color-sun);
+    transform: scale(1.25);
+  }
+  .surface-night .station {
+    background: var(--color-ink);
+    border-color: var(--color-on-night);
+  }
+  .surface-night .station[data-passed="true"] {
+    background: var(--color-sun);
+  }
+
+  /* ---- Background patterns (paths are relative to this file) -------- */
+  .bg-grid-paper {
+    background-image: url("../assets/patterns/grid-paper-light.svg");
+  }
+  .bg-grid-night {
+    background-image: url("../assets/patterns/grid-paper-night.svg");
+  }
+  .bg-diagonal {
+    background-image: url("../assets/patterns/diagonal-light.svg");
+  }
+  .bg-bundle-light {
+    background-image: url("../assets/patterns/line-bundle-light.svg");
+    background-size: 100% 100%;
     background-repeat: no-repeat;
-    background-size: contain;
   }
-  .bg-glow-amber {
-    background-image: url('../assets/patterns/glow-amber.svg');
+  .bg-bundle-night {
+    background-image: url("../assets/patterns/line-bundle-night.svg");
+    background-size: 100% 100%;
     background-repeat: no-repeat;
-    background-size: contain;
   }
 }

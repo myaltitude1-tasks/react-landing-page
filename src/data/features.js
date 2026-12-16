@@ -6,6 +6,7 @@ export const features = {
   items: [
     {
       id: 'sources',
+      stage: 'extract',
       title: 'Data sources',
       description:
         'Register database, file, application, API and spreadsheet references; add categories, owners, project and environment context.',
@@ -13,6 +14,7 @@ export const features = {
     },
     {
       id: 'pipelines',
+      stage: 'transform',
       title: 'Pipeline administration',
       description:
         'Maintain each workflow’s purpose, source and destination references, stage notes, versions and documented status.',
@@ -20,6 +22,7 @@ export const features = {
     },
     {
       id: 'rules',
+      stage: 'validate',
       title: 'Transformation & validation',
       description:
         'Keep transformation logic and validation configurations documented, reviewable and associated with the relevant workflow.',
@@ -27,6 +30,7 @@ export const features = {
     },
     {
       id: 'history',
+      stage: 'load',
       title: 'Processing records',
       description:
         'Review available run dates, pipeline references, status classifications, error summaries and validation outcomes.',

@@ -1,4 +1,4 @@
-// NuVique animation presets for Motion (import from 'motion/react').
+// NuVique animation presets for Motion (import from 'motion/react'). Same set for both design directions.
 // Rules: animate only opacity and transform (height only in the FAQ),
 // 0.25 to 0.7 s, ease-out, and wrap the whole app in:
 //   <MotionConfig reducedMotion="user"> ... </MotionConfig>
@@ -67,3 +67,6 @@ export const drawPath = {
 
 // Count-up: animate(0, to, { duration: countUp.duration, ease: countUp.ease, onUpdate })
 export const countUp = { duration: 1.6, ease }
+
+// Trunk rail: reveal the colored line from the top as the page scrolls (see components/ui/Rail.jsx)
+export const railSpring = { stiffness: 120, damping: 24, mass: 0.4 }

@@ -11,19 +11,16 @@ export default function Faq() {
   const reducedMotion = useReducedMotion()
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="surface-white section-pad">
+    <section id="faq" aria-labelledby="faq-title" className="surface-paper section-pad">
       <div className="container-nv">
         <Reveal>
           <SectionHeading id="faq-title" eyebrow={faq.eyebrow} title={faq.title} />
         </Reveal>
-        <Reveal className="mx-auto mt-10 max-w-3xl lg:mt-14">
+        <Reveal className="mt-10 max-w-3xl lg:mt-14">
           {faq.items.map(({ id, question, answer }) => {
             const expanded = open === id
             return (
-              <article
-                key={id}
-                className={`border-b border-mist-200 first:border-t ${expanded ? 'border-l-[3px] border-l-flux-600' : 'border-l-[3px] border-l-transparent'}`}
-              >
+              <article key={id} className="border-t-2 border-ink last:border-b-2">
                 <h3 className="!font-body !text-base !font-semibold">
                   <button
                     type="button"
@@ -31,16 +28,20 @@ export default function Faq() {
                     aria-expanded={expanded}
                     aria-controls={`faq-panel-${id}`}
                     onClick={() => setOpen(expanded ? '' : id)}
-                    className="flex min-h-14 w-full items-center justify-between gap-5 px-4 py-4 text-left text-text-strong sm:px-6"
+                    className="flex min-h-16 w-full items-center justify-between gap-5 py-4 text-left font-display !text-lg !font-bold text-ink"
                   >
                     <span>{question}</span>
-                    <Motion.span
-                      animate={{ rotate: expanded ? 45 : 0 }}
-                      transition={{ duration: reducedMotion ? 0 : 0.25 }}
-                      className="shrink-0 text-flux-600"
+                    <span
+                      className={`grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink transition-colors duration-[250ms] ease-nv ${expanded ? 'bg-sun' : 'bg-white'}`}
                     >
-                      <Plus size={22} strokeWidth={2} aria-hidden="true" />
-                    </Motion.span>
+                      <Motion.span
+                        animate={{ rotate: expanded ? 45 : 0 }}
+                        transition={{ duration: reducedMotion ? 0 : 0.25 }}
+                        className="grid place-items-center"
+                      >
+                        <Plus size={19} strokeWidth={2.5} aria-hidden="true" />
+                      </Motion.span>
+                    </span>
                   </button>
                 </h3>
                 <div
@@ -66,9 +67,7 @@ export default function Faq() {
                         }
                         className="overflow-hidden"
                       >
-                        <p className="px-4 pb-5 pr-12 text-sm leading-[1.65] text-text-body sm:px-6 sm:text-base">
-                          {answer}
-                        </p>
+                        <p className="pb-6 pr-14 text-sm leading-[1.65] sm:text-base">{answer}</p>
                       </Motion.div>
                     )}
                   </AnimatePresence>

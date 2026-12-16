@@ -1,5 +1,6 @@
-import pipelineRaw from '../../assets/illustrations/pipeline-stages-dark.svg?raw'
+import routeRaw from '../../assets/illustrations/route-stages-night.svg?raw'
 import { howItWorks, steps } from '../../data/steps.js'
+import { stageStyles } from '../../lib/stageStyles.js'
 import InlineSvg from '../ui/InlineSvg.jsx'
 import Reveal from '../ui/Reveal.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
@@ -9,7 +10,7 @@ export default function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-title"
-      className="surface-dark bg-blueprint-dark section-pad"
+      className="surface-night bg-grid-night section-pad"
     >
       <div className="container-nv">
         <Reveal>
@@ -21,27 +22,28 @@ export default function HowItWorks() {
           />
         </Reveal>
         <Reveal className="mt-12 lg:mt-16">
-          <InlineSvg
-            raw={pipelineRaw}
-            label="Pipeline stages: extract, transform, validate, load"
-            className="mx-auto hidden w-full max-w-[1120px] md:block"
-          />
-          <ol className="mx-auto grid max-w-lg gap-3 md:hidden">
-            {steps.map(({ id, number, title, description, color, border, background }) => (
-              <li key={id} className="card-dark flex items-center gap-4 p-4">
+          {/* lg and up: the route illustration (decorative). The list below stays for screen readers. */}
+          <InlineSvg raw={routeRaw} className="mx-auto hidden w-full max-w-[1120px] lg:block" />
+          <ol className="relative mx-auto grid max-w-lg gap-5 lg:sr-only">
+            <span
+              className="absolute bottom-6 left-[21px] top-6 w-1 rounded-full bg-ink-600 lg:hidden"
+              aria-hidden="true"
+            />
+            {steps.map(({ id, number, title, description }) => (
+              <li key={id} className="relative flex items-center gap-4">
                 <span
-                  className={`flex size-11 shrink-0 items-center justify-center rounded-full border font-display text-base font-semibold ${color} ${border} ${background}`}
+                  className={`relative flex size-11 shrink-0 items-center justify-center rounded-full border-[5px] bg-ink font-display text-base font-extrabold text-on-night ${stageStyles[id].ring}`}
                 >
                   {number}
                 </span>
                 <div>
                   <h3>{title}</h3>
-                  <p className="mt-1 text-sm text-text-on-dark-muted">{description}</p>
+                  <p className="mt-1 text-sm text-on-night-muted">{description}</p>
                 </div>
               </li>
             ))}
           </ol>
-          <p className="mt-7 text-center text-sm text-text-on-dark-muted">{howItWorks.note}</p>
+          <p className="mt-8 text-center text-sm text-on-night-muted">{howItWorks.note}</p>
         </Reveal>
       </div>
     </section>

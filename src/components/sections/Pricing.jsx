@@ -7,12 +7,15 @@ import Button from '../ui/Button.jsx'
 import Reveal from '../ui/Reveal.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
 
+// The ticket's top block has a fixed height so the perforation (and the two notches) line up on every card.
+const TICKET_TOP = 216
+
 export default function Pricing() {
   const [period, setPeriod] = useState('monthly')
   const reducedMotion = useReducedMotion()
 
   return (
-    <section id="pricing" aria-labelledby="pricing-title" className="surface-light section-pad">
+    <section id="pricing" aria-labelledby="pricing-title" className="surface-concrete section-pad">
       <div className="container-nv">
         <Reveal>
           <SectionHeading
@@ -22,11 +25,11 @@ export default function Pricing() {
             description={pricing.description}
           />
         </Reveal>
-        <Reveal className="mt-8 flex flex-col items-center gap-3">
+        <Reveal className="mt-8 flex flex-wrap items-center gap-3">
           <div
             role="group"
             aria-label="Pricing period"
-            className="inline-flex rounded-full border border-mist-200 bg-white p-1"
+            className="inline-flex rounded-full border-2 border-ink bg-white p-1"
           >
             {['monthly', 'yearly'].map((option) => (
               <button
@@ -34,89 +37,76 @@ export default function Pricing() {
                 type="button"
                 aria-pressed={period === option}
                 onClick={() => setPeriod(option)}
-                className={`min-h-11 rounded-full px-5 font-display text-sm font-semibold transition-[color,background-color] duration-[250ms] ease-nv ${period === option ? 'bg-flux-600 text-white' : 'text-text-body hover:bg-mist-50'}`}
+                className={`min-h-10 rounded-full px-5 font-display text-sm font-bold transition-[color,background-color] duration-[250ms] ease-nv ${period === option ? 'bg-ink text-white' : 'text-ink hover:bg-concrete'}`}
               >
                 {pricing[option]}
               </button>
             ))}
           </div>
           {period === 'yearly' && (
-            <span className="rounded-full bg-success-700/12 px-3 py-1 font-display text-xs font-semibold text-success-700">
-              {pricing.yearlyBadge}
-            </span>
+            <span className="chip bg-emerald-700 text-white">{pricing.yearlyBadge}</span>
           )}
         </Reveal>
-        <Reveal className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+        <Reveal className="mt-12 grid gap-8 lg:mt-14 lg:grid-cols-3 lg:gap-6">
           {pricing.plans.map((plan) => (
             <article
               key={plan.id}
-              className={`relative flex min-w-0 flex-col rounded-card border p-6 sm:p-7 ${plan.featured ? 'surface-dark border-ink-600 shadow-card' : 'card-light'}`}
+              style={{ '--notch-y': `${TICKET_TOP + 1}px` }}
+              className={`ticket flex min-w-0 flex-col ${plan.featured ? 'ticket-ink' : ''}`}
             >
               {plan.featured && (
-                <span className="absolute -top-3 right-5 rounded-full bg-signal-400 px-3 py-1 font-display text-xs font-semibold text-ink-950">
+                <span className="chip absolute -top-3.5 right-6 bg-sun text-ink">
                   {pricing.featuredBadge}
                 </span>
               )}
-              <h3>{plan.name}</h3>
-              <div className="mt-6 min-h-[76px]">
-                <AnimatePresence mode="wait" initial={false}>
-                  <Motion.div
-                    key={`${plan.id}-${period}`}
-                    initial={reducedMotion ? false : priceSwap.initial}
-                    animate={
-                      reducedMotion
-                        ? { opacity: 1, y: 0, transition: { duration: 0 } }
-                        : priceSwap.animate
-                    }
-                    exit={
-                      reducedMotion
-                        ? { opacity: 0, y: 0, transition: { duration: 0 } }
-                        : priceSwap.exit
-                    }
-                  >
-                    <p
-                      className={`font-display text-4xl font-bold leading-none tabular-nums ${plan.featured ? 'text-text-on-dark' : 'text-text-strong'}`}
+              <div className="p-6 sm:p-7" style={{ height: TICKET_TOP }}>
+                <h3>{plan.name}</h3>
+                <div className="mt-5 min-h-[76px]">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <Motion.div
+                      key={`${plan.id}-${period}`}
+                      initial={reducedMotion ? false : priceSwap.initial}
+                      animate={
+                        reducedMotion
+                          ? { opacity: 1, y: 0, transition: { duration: 0 } }
+                          : priceSwap.animate
+                      }
+                      exit={
+                        reducedMotion
+                          ? { opacity: 0, y: 0, transition: { duration: 0 } }
+                          : priceSwap.exit
+                      }
                     >
-                      {plan[period] === null ? pricing.custom : `$${plan[period]}`}
-                    </p>
-                    {plan[period] !== null && (
-                      <p
-                        className={`mt-2 text-sm ${plan.featured ? 'text-text-on-dark-muted' : 'text-text-muted'}`}
-                      >
-                        {pricing.perMonth}
+                      <p className="stat-number tabular">
+                        {plan[period] === null ? pricing.custom : `$${plan[period]}`}
                       </p>
-                    )}
-                  </Motion.div>
-                </AnimatePresence>
+                      {plan[period] !== null && <p className="mt-2 text-sm">{pricing.perMonth}</p>}
+                    </Motion.div>
+                  </AnimatePresence>
+                </div>
+                <p className={`text-xs ${plan.featured ? '' : 'text-muted'}`}>{pricing.sample}</p>
               </div>
-              <p
-                className={`mt-2 text-xs ${plan.featured ? 'text-text-on-dark-muted' : 'text-text-muted'}`}
-              >
-                {pricing.sample}
-              </p>
-              <ul className="mb-7 mt-6 flex flex-1 flex-col gap-3">
-                {plan.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className={`flex items-start gap-2.5 text-sm ${plan.featured ? 'text-text-on-dark-muted' : 'text-text-body'}`}
-                  >
-                    <Check
-                      size={18}
-                      strokeWidth={2}
-                      className={`mt-0.5 shrink-0 ${plan.featured ? 'text-flux-400' : 'text-flux-600'}`}
-                      aria-hidden="true"
-                    />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-              <Button
-                href="#cta"
-                variant={plan.featured ? 'primary-dark' : 'secondary-light'}
-                className="w-full"
-              >
-                {pricing.action}
-              </Button>
+              <div className="ticket-perf flex flex-1 flex-col p-6 sm:p-7">
+                <ul className="mb-7 flex flex-1 flex-col gap-3">
+                  {plan.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className={`flex items-start gap-2.5 text-sm ${plan.featured ? '' : 'text-body'}`}
+                    >
+                      <Check
+                        size={18}
+                        strokeWidth={2.5}
+                        className={`mt-0.5 shrink-0 ${plan.featured ? 'text-emerald-400' : 'text-emerald-700'}`}
+                        aria-hidden="true"
+                      />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Button href="#cta" variant={plan.featured ? 'sun' : 'ink'} className="w-full">
+                  {pricing.action}
+                </Button>
+              </div>
             </article>
           ))}
         </Reveal>

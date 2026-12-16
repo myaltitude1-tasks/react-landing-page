@@ -15,8 +15,9 @@
 - The contact section and compact multi-column footer use the company names, founder and addresses/phones supplied in the brief. No extra contact email or social profiles were invented.
 - The footer links to the Privacy Policy and Terms pages. Both pages are drafted from the current site behavior and visibly marked for legal review; they are not represented as legal advice.
 - The cookie notice stores only its dismissal choice in local storage. No analytics or advertising cookies are active. The floating chatbot is a local scripted FAQ guide; it does not call an AI service or send/persist chat text.
-- Fonts are self-hosted locally; external font requests were removed. Canonical/metadata tags, `robots.txt` and sitemap entries cover the home, privacy and terms pages.
-- The design-pack palette, two fonts, supplied imagery and motion approach were retained. No testimonial, certification, award or customer logo was invented.
+- Fonts (Archivo and Instrument Sans, variable) are self-hosted locally; external font requests were removed. Canonical/metadata tags, `robots.txt` and sitemap entries cover the home, privacy and terms pages.
+- Theme: the site was restyled from the dark "Confluence" theme to the light "Line Map" theme (branch `redesign/line-map`): Archivo + Instrument Sans, ink / concrete / paper surfaces, cobalt-violet-sun-emerald stage colors, a scroll-linked trunk rail with section stations (desktop), ticket-style pricing and a split-flap run-history board. All copy, sections, form, backend, chat guide and tests are unchanged. No testimonial, certification, award or customer logo was invented.
+- The Demo section still uses a static sample workspace image; the tier-specific interactive demo remains a later task.
 
 ## Email backend
 

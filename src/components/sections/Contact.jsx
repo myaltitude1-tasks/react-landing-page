@@ -7,9 +7,9 @@ import SectionHeading from '../ui/SectionHeading.jsx'
 
 const emptyFields = { name: '', email: '', company: '', message: '' }
 const statusColors = {
-  sending: 'text-text-muted',
-  success: 'text-success-700',
-  error: 'text-danger-700',
+  sending: 'text-muted',
+  success: 'text-emerald-700',
+  error: 'text-vermilion-700',
 }
 
 export default function Contact() {
@@ -52,7 +52,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="surface-light section-pad">
+    <section id="contact" aria-labelledby="contact-title" className="surface-concrete section-pad">
       <div className="container-nv">
         <Reveal>
           <SectionHeading
@@ -63,31 +63,31 @@ export default function Contact() {
           />
         </Reveal>
 
-        <div className="mx-auto mt-9 grid max-w-6xl items-start gap-6 lg:mt-12 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="mt-9 grid max-w-6xl items-start gap-6 lg:mt-12 lg:grid-cols-[0.95fr_1.05fr]">
           <Reveal className="grid content-start gap-4">
-            <div className="rounded-2xl border border-mist-200 bg-white p-5 shadow-sm sm:p-6">
-              <div className="flex items-center gap-3 text-flux-600">
+            <div className="card-line p-5 sm:p-6">
+              <div className="flex items-center gap-3 text-ink">
                 <Building2 size={20} aria-hidden="true" />
-                <p className="font-display text-sm font-semibold uppercase tracking-[0.12em]">
+                <p className="font-display text-sm font-bold uppercase tracking-[0.12em]">
                   Company information
                 </p>
               </div>
-              <p className="mt-5 text-sm text-text-muted">Founder</p>
-              <p className="mt-1 font-display text-lg font-semibold text-text-strong">
+              <p className="mt-5 text-sm text-muted">Founder</p>
+              <p className="mt-1 font-display text-lg font-bold text-ink">
                 {contact.founder}
               </p>
-              <p className="mt-2 text-sm text-text-body">Founded {contact.founded}</p>
+              <p className="mt-2 text-sm text-body">Founded {contact.founded}</p>
             </div>
 
             <div className="grid gap-4">
               {contact.offices.map((office) => (
-                <article key={office.id} className="rounded-2xl bg-mist-50 p-5 sm:p-6">
+                <article key={office.id} className="rounded-card border-2 border-rule bg-white p-5 sm:p-6">
                   <p className="eyebrow">{office.label}</p>
                   <h3 className="mt-3 text-base">{office.company}</h3>
-                  <div className="mt-4 flex items-start gap-2.5 text-sm leading-[1.65] text-text-body">
+                  <div className="mt-4 flex items-start gap-2.5 text-sm leading-[1.65] text-body">
                     <MapPin
                       size={17}
-                      className="mt-0.5 shrink-0 text-flux-600"
+                      className="mt-0.5 shrink-0 text-cobalt-600"
                       aria-hidden="true"
                     />
                     <address className="not-italic">
@@ -98,8 +98,8 @@ export default function Contact() {
                       ))}
                     </address>
                   </div>
-                  <p className="mt-3 flex items-center gap-2.5 text-sm text-text-body">
-                    <Phone size={16} className="shrink-0 text-flux-600" aria-hidden="true" />
+                  <p className="mt-3 flex items-center gap-2.5 text-sm text-body">
+                    <Phone size={16} className="shrink-0 text-cobalt-600" aria-hidden="true" />
                     <span>{office.phone}</span>
                   </p>
                 </article>
@@ -112,11 +112,11 @@ export default function Contact() {
             onSubmit={submit}
             aria-busy={isSubmitting}
             aria-label="Contact form"
-            className="grid gap-5 rounded-3xl border border-mist-200 bg-white p-5 shadow-lift sm:p-8"
+            className="relative grid gap-5 rounded-panel border-2 border-ink bg-white p-5 shadow-lift sm:p-8"
           >
             <div>
               <h3 className="text-xl">{contact.formTitle}</h3>
-              <p className="mt-2 text-sm leading-[1.65] text-text-muted">
+              <p className="mt-2 text-sm leading-[1.65] text-muted">
                 {contact.formDescription}
               </p>
             </div>
@@ -125,32 +125,32 @@ export default function Contact() {
               <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
-              <label htmlFor="contact-name" className="grid content-start gap-2 text-sm font-semibold text-text-strong">
-                {contact.nameLabel} <span aria-hidden="true">*</span>
-                <input id="contact-name" name="name" type="text" autoComplete="name" required maxLength={80} value={fields.name} onChange={updateField} className="min-h-12 w-full rounded-button border border-mist-200 bg-white px-4 py-3 text-base font-normal text-text-strong focus:border-flux-600 focus-visible:outline-flux-600" />
+              <label htmlFor="contact-name" className="grid content-start gap-2 text-sm font-bold text-ink">
+                <span>{contact.nameLabel} <span aria-hidden="true">*</span></span>
+                <input id="contact-name" name="name" type="text" autoComplete="name" required maxLength={80} value={fields.name} onChange={updateField} className="min-h-12 w-full rounded-button border-2 border-ink bg-white px-4 py-3 text-base font-normal text-ink focus:border-cobalt-600" />
               </label>
-              <label htmlFor="contact-email" className="grid content-start gap-2 text-sm font-semibold text-text-strong">
-                {contact.emailLabel} <span aria-hidden="true">*</span>
-                <input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} value={fields.email} onChange={updateField} className="min-h-12 w-full rounded-button border border-mist-200 bg-white px-4 py-3 text-base font-normal text-text-strong focus:border-flux-600 focus-visible:outline-flux-600" />
+              <label htmlFor="contact-email" className="grid content-start gap-2 text-sm font-bold text-ink">
+                <span>{contact.emailLabel} <span aria-hidden="true">*</span></span>
+                <input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} value={fields.email} onChange={updateField} className="min-h-12 w-full rounded-button border-2 border-ink bg-white px-4 py-3 text-base font-normal text-ink focus:border-cobalt-600" />
               </label>
             </div>
-            <label htmlFor="contact-company" className="grid content-start gap-2 text-sm font-semibold text-text-strong">
+            <label htmlFor="contact-company" className="grid content-start gap-2 text-sm font-bold text-ink">
               {contact.companyLabel}
-              <input id="contact-company" name="company" type="text" autoComplete="organization" maxLength={120} value={fields.company} onChange={updateField} className="min-h-12 w-full rounded-button border border-mist-200 bg-white px-4 py-3 text-base font-normal text-text-strong focus:border-flux-600 focus-visible:outline-flux-600" />
+              <input id="contact-company" name="company" type="text" autoComplete="organization" maxLength={120} value={fields.company} onChange={updateField} className="min-h-12 w-full rounded-button border-2 border-ink bg-white px-4 py-3 text-base font-normal text-ink focus:border-cobalt-600" />
             </label>
-            <label htmlFor="contact-message" className="grid content-start gap-2 text-sm font-semibold text-text-strong">
-              {contact.messageLabel} <span aria-hidden="true">*</span>
-              <textarea id="contact-message" name="message" required minLength={10} maxLength={500} rows={5} value={fields.message} onChange={updateField} placeholder={contact.messagePlaceholder} className="w-full resize-y rounded-button border border-mist-200 bg-white px-4 py-3 text-base font-normal leading-[1.6] text-text-strong placeholder:text-text-muted focus:border-flux-600 focus-visible:outline-flux-600" />
+            <label htmlFor="contact-message" className="grid content-start gap-2 text-sm font-bold text-ink">
+              <span>{contact.messageLabel} <span aria-hidden="true">*</span></span>
+              <textarea id="contact-message" name="message" required minLength={10} maxLength={500} rows={5} value={fields.message} onChange={updateField} placeholder={contact.messagePlaceholder} className="w-full resize-y rounded-button border-2 border-ink bg-white px-4 py-3 text-base font-normal leading-[1.6] text-ink placeholder:text-muted focus:border-cobalt-600" />
             </label>
             <div>
-              <Button as="button" type="submit" variant="primary-light" disabled={isSubmitting} className="disabled:cursor-wait disabled:opacity-70">
+              <Button as="button" type="submit" variant="ink" disabled={isSubmitting} className="disabled:cursor-wait disabled:opacity-70">
                 {isSubmitting ? contact.sending : contact.submit}
                 {!isSubmitting && <Send size={17} aria-hidden="true" />}
               </Button>
-              <p role="status" aria-live="polite" className={`mt-3 min-h-6 text-sm ${statusColors[status] || 'text-text-muted'}`}>
+              <p role="status" aria-live="polite" className={`mt-3 min-h-6 text-sm ${statusColors[status] || 'text-muted'}`}>
                 {statusMessage}
               </p>
-              <p className="text-xs leading-[1.6] text-text-muted">{contact.note}</p>
+              <p className="text-xs leading-[1.6] text-muted">{contact.note}</p>
             </div>
           </form>
           </Reveal>

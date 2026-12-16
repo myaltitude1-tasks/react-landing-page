@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react'
-import auditRaw from '../../assets/illustrations/governance-audit-dark.svg?raw'
+import boardRaw from '../../assets/illustrations/run-board-night.svg?raw'
 import { governance } from '../../data/governance.js'
 import InlineSvg from '../ui/InlineSvg.jsx'
 import Reveal from '../ui/Reveal.jsx'
@@ -10,24 +10,23 @@ export default function Governance() {
     <section
       id="governance"
       aria-labelledby="governance-title"
-      className="surface-dark section-pad"
+      className="surface-night bg-grid-night section-pad"
     >
-      <div className="container-nv grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div className="container-nv grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <Reveal>
           <SectionHeading
             id="governance-title"
             eyebrow={governance.eyebrow}
             title={governance.title}
             description={governance.description}
-            align="left"
           />
           <ul className="mt-8 grid gap-4">
             {governance.items.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-base text-text-on-dark-muted">
+              <li key={item} className="flex items-start gap-3 text-base text-on-night-muted">
                 <Check
                   size={21}
-                  strokeWidth={2}
-                  className="mt-0.5 shrink-0 text-success-400"
+                  strokeWidth={2.5}
+                  className="mt-0.5 shrink-0 text-emerald-400"
                   aria-hidden="true"
                 />
                 <span>{item}</span>
@@ -36,12 +35,13 @@ export default function Governance() {
           </ul>
         </Reveal>
         <Reveal className="min-w-0" delay={0.08}>
+          {/* The board's text needs about 440 px of width, so it is hidden on phones. */}
           <InlineSvg
-            raw={auditRaw}
-            label="Sample activity log"
-            className="mx-auto w-full max-w-[650px]"
+            raw={boardRaw}
+            label="Sample run history board"
+            className="mx-auto hidden w-full max-w-[600px] sm:block"
           />
-          <p className="mt-3 text-center text-sm text-text-on-dark-muted">{governance.caption}</p>
+          <p className="mt-4 text-center text-sm text-on-night-muted sm:mt-3">{governance.caption}</p>
         </Reveal>
       </div>
     </section>

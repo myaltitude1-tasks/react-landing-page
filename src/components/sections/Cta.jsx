@@ -5,10 +5,10 @@ import Button from '../ui/Button.jsx'
 import Reveal from '../ui/Reveal.jsx'
 
 const messageColors = {
-  invalid: 'text-danger-400',
-  sending: 'text-text-on-dark-muted',
-  success: 'text-success-400',
-  error: 'text-danger-400',
+  invalid: 'text-vermilion-400',
+  sending: 'text-on-night-muted',
+  success: 'text-emerald-400',
+  error: 'text-vermilion-400',
 }
 
 export default function Cta() {
@@ -53,26 +53,18 @@ export default function Cta() {
   }
 
   return (
-    <section id="cta" aria-labelledby="cta-title" className="surface-light section-pad">
+    <section id="cta" aria-labelledby="cta-title" className="surface-paper section-pad">
       <div className="container-nv">
         <Reveal>
-          <div className="surface-dark relative isolate overflow-hidden rounded-3xl border border-ink-600 px-5 py-14 sm:px-12 sm:py-16 lg:px-20 lg:py-20">
+          <div className="surface-night relative isolate overflow-hidden rounded-panel border-2 border-ink px-5 pb-28 pt-14 sm:px-12 sm:pt-16 lg:px-20 lg:pt-20">
             <div
-              className="bg-glow-blue nv-drift pointer-events-none absolute -bottom-48 -left-48 -z-10 size-[min(90vw,700px)]"
-              aria-hidden="true"
-            />
-            <div
-              className="bg-glow-amber nv-drift pointer-events-none absolute -right-48 -top-48 -z-10 size-[min(90vw,700px)]"
-              aria-hidden="true"
-            />
-            <div
-              className="bg-blueprint-dark pointer-events-none absolute inset-0 -z-10 opacity-60"
+              className="bg-bundle-night pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28"
               aria-hidden="true"
             />
             <div className="mx-auto max-w-2xl text-center">
               <p className="eyebrow mb-4">{cta.eyebrow}</p>
               <h2 id="cta-title">{cta.title}</h2>
-              <p className="mx-auto mt-5 max-w-xl text-base leading-[1.65] text-text-on-dark-muted sm:text-lg">
+              <p className="mx-auto mt-5 max-w-xl text-base leading-[1.65] text-on-night-muted sm:text-lg">
                 {cta.description}
               </p>
               <form
@@ -116,12 +108,12 @@ export default function Cta() {
                     placeholder={cta.placeholder}
                     aria-invalid={status === 'invalid'}
                     aria-describedby="email-message email-note"
-                    className="min-h-12 w-full min-w-0 flex-1 rounded-button border border-ink-600 bg-ink-800 px-4 py-3 text-base text-text-on-dark placeholder:text-text-on-dark-muted focus:border-flux-400 focus-visible:outline-flux-400"
+                    className="min-h-12 w-full min-w-0 flex-1 rounded-button border-2 border-ink-500 bg-ink-800 px-4 py-3 text-base text-on-night placeholder:text-on-night-muted focus:border-cobalt-300"
                   />
                   <Button
                     as="button"
                     type="submit"
-                    variant="primary-dark"
+                    variant="sun"
                     disabled={isSubmitting}
                     className="shrink-0 disabled:cursor-wait disabled:opacity-70"
                   >
@@ -133,11 +125,11 @@ export default function Cta() {
                   id="email-message"
                   role="status"
                   aria-live="polite"
-                  className={`mt-3 min-h-6 text-sm ${messageColors[status] || 'text-text-on-dark-muted'}`}
+                  className={`mt-3 min-h-6 text-sm ${messageColors[status] || 'text-on-night-muted'}`}
                 >
                   {message}
                 </p>
-                <p id="email-note" className="mt-1 text-center text-sm text-text-on-dark-muted">
+                <p id="email-note" className="mt-1 text-center text-sm text-on-night-muted">
                   {cta.note}
                 </p>
               </form>
